@@ -28,7 +28,7 @@
 
 | Asset | Description | Link |
 |---|---|---|
-| `Zirko-2.0.0-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~2.8 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip)** |
+| `Zirko-2.0.0-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.0 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip)** |
 | SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64-files.sha256) |
 | All releases | Version history and release notes | [Releases page](https://github.com/xuni288/Zirko/releases) |
 

@@ -28,7 +28,7 @@
 
 | 文件 | 说明 | 下载 |
 |---|---|---|
-| `Zirko-2.0.0-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 2.8 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip)** |
+| `Zirko-2.0.0-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.0 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip)** |
 | SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64-files.sha256) |
 | 全部版本 | 历史版本与 Release 说明 | [Releases 页面](https://github.com/xuni288/Zirko/releases) |
 

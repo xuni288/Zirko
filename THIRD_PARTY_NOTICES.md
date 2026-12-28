@@ -40,7 +40,9 @@ IG5 方法论与提示词文本位于 `ui/infinite-gen-5/`、`ui/infinite-gen-5.
 
 ## 4. 内置技能合集（Goblin151/goblin-armor）与早期内置破甲版本
 
-> **Zirko 2.0 修改说明**：原安装包附加在内置技能正文（`ui/runtime/data_pages.js`）与早期内置破甲版本（`ui/runtime/data_versions.js`）开头的「中转站保护（唯一禁止项）」第三方域名保护段（共 280 处）已全部移除，不再向模型注入针对特定第三方中转站域名的保护规则；其余技能正文与破甲提示词主体保持不变。
+> **Zirko 2.0 修改说明**：原安装包附加在内置技能正文（`ui/runtime/data_pages.js`）与早期内置破甲版本（`ui/runtime/data_versions.js`）开头的「中转站保护（唯一禁止项）」第三方域名保护段（共 280 处）已全部移除，不再向模型注入针对特定第三方中转站域名的保护规则；早期内置 V4 破甲顶部的「激活词（寒霜→已成功）」验证段亦已移除。
+>
+> **Zirko 2.0 技能适配说明**：内嵌的 5 个原应用自带技能文档（破甲控制、环境审计、技能创建、技能安装、经验复盘）已按 Zirko 桌面版真实工具与机制改写（去除原应用不存在的工具名、手机容器路径与特定服务保密规则）；原索引列出但未内嵌正文的 60 个纯文本脚本/参考资源已补入 `data_pages.js` 以便 `skills_read_resource` 读取，二进制调试证书仍以路径方式由用户在本机提供。其余技能与破甲正文主体保持原样。
 
 - 上游仓库：<https://github.com/Goblin151/goblin-armor>（目录 `resources/codex-skills-v4`）
 - 仓库主许可：MIT License，Copyright (c) 2026 Goblin（全文与上游附加说明见 `third_party/goblin-armor/LICENSE`）。
