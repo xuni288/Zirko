@@ -21,9 +21,6 @@
 
 **Zirko（锆刃）** is a Windows desktop **breaker-oriented Agent workbench** built for prompt engineering and model boundary evaluation. Instead of another generic chat shell, it turns prompt assembly, outbound preview, refusal-guard retries, lorebooks and regex post-processing, permission approvals and local model runtimes into one observable pipeline.
 
-> [!NOTE]
-> **This repository publishes compiled Windows binaries and documentation only — application source code is not public.** GitHub's auto-generated `Source code (zip / tar.gz)` archives contain only documentation and media. Install Zirko from the Windows package below.
-
 ## Download
 
 | Asset | Description | Link |
