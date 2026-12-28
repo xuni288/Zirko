@@ -1,0 +1,173 @@
+<div align="center">
+  <a name="readme-top"></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/banner-dark.webp">
+    <img src="./docs/assets/banner-light.webp" width="100%" alt="Zirko — Breaker-oriented Agent Workbench">
+  </picture>
+
+  <p>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Release-v2.0.0-1C7C6E?style=flat-square" alt="Release v2.0.0"></a>
+    <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64">
+    <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--commercial-9A4D08?style=flat-square" alt="License Non-commercial"></a>
+    <a href="./DESIGN.md"><img src="https://img.shields.io/badge/DESIGN.md-Stitch%209--Section%20Spec-1C7C6E?style=flat-square" alt="DESIGN.md Stitch Spec"></a>
+  </p>
+
+  <p>
+    <a href="./README.md">简体中文</a> · <b>English</b> ｜
+    <a href="#download">Download</a> · <a href="#screenshots">Screenshots</a> · <a href="#features">Features</a> · <a href="#design-system">Design System</a> · <a href="#license--attribution">License</a>
+  </p>
+</div>
+
+**Zirko（锆刃）** is a Windows desktop **breaker-oriented Agent workbench** built for prompt engineering and model boundary evaluation. Instead of another generic chat shell, it turns prompt assembly, outbound preview, refusal-guard retries, lorebooks and regex post-processing, permission approvals and local model runtimes into one observable pipeline.
+
+> [!NOTE]
+> **This repository publishes compiled Windows binaries and documentation only — application source code is not public.** GitHub's auto-generated `Source code (zip / tar.gz)` archives contain only documentation and media. Install Zirko from the Windows package below.
+
+## Download
+
+| Asset | Description | Link |
+|---|---|---|
+| `Zirko-2.0.0-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~2.8 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip)** |
+| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64-files.sha256) |
+| All releases | Version history and release notes | [Releases page](https://github.com/xuni288/Zirko/releases) |
+
+**Quick start:**
+1. **Fully extract** the ZIP into a writable folder (do not run `Zirko.exe` directly inside the archive).
+2. Run `Zirko.exe`. Requirements: Windows 10/11 x64, .NET Framework 4.6.2+, and Edge WebView2 Runtime (usually preinstalled on Windows 10/11).
+3. Open **Settings** to enter your own OpenAI-compatible endpoint and API key, or click **本地模型 (Local Models)** in the top bar to connect to models running on your own machine.
+
+> [!IMPORTANT]
+> **Non-commercial use only.** Zirko as a whole is licensed for personal study, non-commercial security research, and authorized evaluation only. Commercial resale, subscriptions or hosted commercial services are prohibited without written permission. See [`LICENSE`](./LICENSE) and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./docs/screenshots/01-hero-light.webp" width="100%" alt="Titanium Porcelain light theme workspace">
+      <p align="center"><sub><b>Titanium Porcelain</b> (light)</sub></p>
+    </td>
+    <td width="50%">
+      <img src="./docs/screenshots/02-agent-dark.webp" width="100%" alt="Titanium Obsidian dark theme agent run with evidence inspector">
+      <p align="center"><sub><b>Titanium Obsidian</b> (dark) — tool runs and evidence inspector</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="./docs/screenshots/03-breaker-lab.webp" width="100%" alt="Breaker Lab prompt assembly and post-processing panel">
+      <p align="center"><sub><b>Breaker Lab</b> — depth injection, post-history slot and refusal guard</sub></p>
+    </td>
+    <td width="50%">
+      <img src="./docs/screenshots/05-skills-library.webp" width="100%" alt="Built-in skill library with per-skill toggles">
+      <p align="center"><sub><b>Skills Library</b> — 349 indexed skills with per-skill control</sub></p>
+    </td>
+  </tr>
+</table>
+
+<sub>Captured in an isolated demo profile. Model fields display a neutral placeholder (`通用模型`); endpoints, workspace paths and task text are synthetic demo data.</sub>
+
+## Brand & Name
+
+The name comes from **zirconia (zirconium dioxide)** ceramic, used to make hard, wear-resistant precision blades — reflected in the Chinese name **锆刃**. Visually, glazed porcelain surfaces sit over brushed titanium planes with a single celadon seam. Primary buttons invert between deep titanium in light mode and pearl silver in dark mode so active actions never blend with active states.
+
+## Features
+
+- **Breaker Lab (prompt assembly & post-processing)**
+  - Assembly acts only on the **outbound copy**; local chat history is left untouched.
+  - Depth injections, `post_history` jailbreak slot, Author's Note with interval, Assistant prefill (automatically skipped when tools are attached to protect tool calling), and system-role compatibility modes.
+  - SillyTavern-compatible regex scripts with display/prompt/both scopes, depth windows, `$1` capture groups, import/export, and a live regex test bench.
+  - Macro replacement (`{{user}}`, `{{char}}`, date/time, custom macros).
+  - **Refusal guard**: regex and character-window detection, configurable retries with rotating retry prompts, optional fallback breaker stacking, and archived rejected drafts.
+- **Outbound preview & community breaker hub**
+  - Preview the exact assembled messages before they leave the app.
+  - Community hub indexes 6 active, high-star open-source prompt repositories with license badges (MIT / CC0 / AGPL / unlicensed).
+  - Official MIT-licensed releases are downloaded and installed only after SHA-256 verification against the upstream manifest. Unlicensed or AGPL texts are never bundled — they are fetched online only when you click, previewed/editable before install, and carry source/license headers.
+  - Import any GitHub repository to browse its file tree and fetch text online.
+  - **Clean prompts**: all 280 third-party relay-protection blocks carried by the original package's skill pages and early breaker versions have been removed; no third-party vendor domain rules are injected.
+- **Character cards & lorebooks**
+  - Character Card V1/V2/V3 and Chub JSON, real PNG embedded-card parsing (`tEXt` / `iTXt`), alternate greetings, V2 export.
+  - SillyTavern lorebook import/export, keyword/regex/constant entries, scan depth and token budgets.
+- **Cloud & local model freedom (kept in separate profiles)**
+  - Protocols: OpenAI Chat Completions, Responses, and Anthropic Messages; streaming/non-streaming and image attachments.
+  - Connect to **your own local runtimes**: auto-scan local ports (Ollama, LM Studio), `ollama pull` download with cancel, and any custom OpenAI-compatible local URL.
+  - **llama.cpp GGUF hosting**: scan GGUF files (skips non-first shards, pairs `mmproj` projectors) and `llama-server.exe`, launch with native approval **strictly bound to `127.0.0.1`**, auto-connect on readiness, and automatically stop on window close.
+  - Local endpoints can run **without an API key**; cloud API and local provider profiles never overwrite each other.
+
+<div align="center">
+  <img src="./docs/screenshots/04-local-models.webp" width="820" alt="Local model center — connect to your own local models without API keys">
+</div>
+
+- **Agent execution safety**
+  - Three permission modes (`manual`, `auto`, `plan`) enforced both in the tool middleware and in the native C# host. Plan mode blocks writes and shell execution; `auto` only exempts workspace file writes for a limited window while shell/MCP calls still ask every time.
+  - Pre-write snapshots and `/rewind` atomic rollback (restores files and truncates messages only if every file restore succeeds).
+  - `post_write_file` hooks with stdout/stderr feedback to the model, inline MCP approval cards, trajectory inspection and **branch from here** forking.
+- **Skills, plugins & MCP**
+  - 349 indexed built-in skills plus the full official REA skill bundle (v64, `SKILL.md` + 9 reference files, verified by Git blob SHA-1) with an in-app reference viewer.
+  - Plugin packages (skills + prompt + MCP) from folders, ZIP, JSON manifests, Claude `.claude-plugin/plugin.json`, or direct GitHub URLs, with install review and uninstall confirmation.
+  - HTTP MCP (via CORS-free native bridge) and persistent STDIO sessions with pooled processes.
+- **Daily workflow polish**
+  - Message queue during generation bound to its originating chat, `/` skill & command palette, `@` file mentions, automatic `AGENTS.md` / `CLAUDE.md` project rules (toggleable), context usage meter & manual compaction, favorites/archive/recycle bin with restore and double-confirm permanent delete.
+
+## Shortcuts & Storage
+
+| Key / Command | Action |
+|---|---|
+| `Enter` / `Shift+Enter` | Send / new line |
+| `Ctrl + K` | Command palette |
+| `Alt + N` / `Alt + T` | New chat / toggle light-dark theme |
+| `/` or `@` | Slash commands & skills / workspace file mention |
+| `/rewind` | Restore pre-write snapshots and rewind conversation |
+
+- **Config directory**: `%APPDATA%\Zirko`; default workspace `UserProfile\Zirko\workspace` (changeable from the bottom-left card).
+- **Encryption**: settings, chats, API keys and cards are stored in a SQLite snapshot encrypted with Windows DPAPI (`CurrentUser` scope), protected by transactions and optimistic concurrency. Copying the database file to another Windows account cannot decrypt it.
+- **Backups**: redacted `zirko-v1` export (strips keys/tokens and masks secrets), with backward-compatible import of legacy `milkcode-v1` backups.
+
+## Design System
+
+Zirko ships a complete [`DESIGN.md`](./DESIGN.md) following the Stitch 9-section format (matching [`VoltAgent/awesome-design-md`](https://github.com/VoltAgent/awesome-design-md)):
+
+- **Spec**: [`DESIGN.md`](./DESIGN.md) — semantic color tokens with measured WCAG contrast ratios, typography scale, component states, layout grid, elevation, Do's & Don'ts, responsive behavior, and ready-to-use agent prompts. All values come from production CSS; no web fonts or external CDNs.
+- **Interactive catalogs**: [`docs/design/preview.html`](./docs/design/preview.html) (light) and [`docs/design/preview-dark.html`](./docs/design/preview-dark.html) (dark).
+- **Brand kit**: [`docs/brand/`](./docs/brand/) — porcelain master icon, monochrome `mark.svg`, adaptive `favicon.svg`, and clear-space rules.
+
+<div align="center">
+  <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko light and dark design system preview">
+</div>
+
+## v2.0.0 Highlights
+
+- Official rebrand to **Zirko（锆刃）** and version lock **V2.0** (`2.0.0.0`) with a new porcelain-and-titanium Z icon across EXE, taskbar, tray and UI.
+- Dedicated config directory `%APPDATA%\Zirko` with non-destructive migration from the legacy internal profile.
+- Removed all **280** third-party relay-protection blocks from embedded skill texts and early breaker prompts.
+- Fixed community official ZIP downloads by routing them through the host's unified proxy-fallback and safe-redirect HTTP pipeline (SHA-256 verification intact).
+- Improved light-theme muted text and dark-theme jade button contrast to meet WCAG AA across all background surfaces; completed mandatory upstream license attribution inside the app.
+
+## License & Attribution
+
+Zirko is released for **non-commercial use only** (see [`LICENSE`](./LICENSE)). See [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) and [`third_party/`](./third_party/) for full third-party license texts (also bundled inside the Windows release ZIP).
+
+Mandatory upstream attribution (kept verbatim as required by the upstream license):
+
+- **项目名称**：无限N代（dsh-infinite-gen-n）
+- **原作者**：Minglink（无限一代至四代原作者）
+- **项目仓库**：<https://github.com/Minglink/dsh-infinite-gen-n>
+- **AI技术交流论坛**：<https://openorigin.link/>
+- **许可**：《无限N代（dsh-infinite-gen-n）非商业开源公益许可协议》——仅限个人非商业使用，未经作者书面授权禁止任何商业用途；再分发必须保留上述署名。
+
+Additional third-party components:
+
+- **dsh-infinite-gen-5 (IG5)**: author Minglink, <https://github.com/Minglink/dsh-infinite-gen-5>, **CC BY-NC-SA 4.0** (adapted prompt materials shared under the same license; modification notes in `NOTICE.txt`). Native IG5 binaries are not bundled.
+- **gpt-instruct prompt texts**: <https://github.com/MDX-Tom/gpt-instruct>, **MIT License** (upstream limits use to non-commercial safety and boundary evaluation).
+- **Skill library**: <https://github.com/Goblin151/goblin-armor> (**MIT**; collected skill texts retain original author attribution).
+- **REA skill bundle**: <https://github.com/morluto/rea>, **MIT License** (`Copyright (c) 2026 morluto`).
+- **UI & runtime**: Vue 3 (**MIT**), Microsoft Edge WebView2 (Microsoft terms). DESIGN.md format inspired by the [Stitch DESIGN.md specification](https://stitch.withgoogle.com/docs/design-md/specification/) and [`VoltAgent/awesome-design-md`](https://github.com/VoltAgent/awesome-design-md).
+
+> [!WARNING]
+> **Compliance & disclaimer**: Prompt assembly and reverse-engineering skills are intended for **authorized security research, prompt engineering, and model boundary evaluation**. You must obtain authorization for your targets and comply with model provider terms of service and applicable laws. The software is provided "as is" without warranty; the authors are not liable for misuse or resulting damages.
+
+---
+
+<div align="center">
+  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.0 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
+</div>

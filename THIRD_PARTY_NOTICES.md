@@ -1,0 +1,82 @@
+# Third-Party Notices
+
+Zirko 整体仅限个人学习、非商业研究与授权安全评测使用。以下第三方模块、提示词与运行库版权归原作者所有，按其各自许可分发。
+
+> 本仓库仅发布编译好的 Windows 成品压缩包与设计文档，不公开应用源代码。下文中的 `ui/...` 与 `third_party/...` 路径均相对于 Windows 发行压缩包解压后的根目录；`third_party/` 内的许可文本同时在本仓库根目录 `third_party/` 中提供查阅。
+
+## 1. 无限N代（dsh-infinite-gen-n）v3.1.9
+
+相关适配代码与提示词文本位于 `ui/infinite-gen-n.js`、`ui/infinite-upstream-core.js`（N 代相关助手函数）、`ui/infinite-manifest.js`（N 代部分）、`ui/infinite-gen-n/armor-rules.js`、`ui/infinite-gen-n/lib/`、`ui/infinite-gen-n/prompts/` 及前端 `StrategyView` 相关部分，源自或重分发自 **无限N代（dsh-infinite-gen-n）**。
+
+- 项目名称：无限N代（dsh-infinite-gen-n）
+- 原作者：**Minglink（无限一代至四代原作者）**
+- 项目仓库：<https://github.com/Minglink/dsh-infinite-gen-n>
+- 交流论坛：<https://openorigin.link/>
+- 许可：《无限N代（dsh-infinite-gen-n）非商业开源公益许可协议》
+- 完整许可副本：`third_party/dsh-infinite-gen-n/LICENSE` 与构建产物中的 `ui/infinite-gen-n/LICENSE`
+
+上游许可仅允许研究、学习与个人非商业使用；未经作者书面授权禁止任何商业用途。再分发时必须完整保留项目名、原作者、仓库与论坛署名（README、代码注释及软件界面），并在软件界面展示许可说明。该模块默认关闭。应用内上游更新只拉取固定提交 SHA 并经 SHA-256 校验的提示词文本，从不下载执行远程 JavaScript。
+
+## 2. 无限五代（IG5 / dsh-infinite-gen-5）v1.7.0
+
+IG5 方法论与提示词文本位于 `ui/infinite-gen-5/`、`ui/infinite-gen-5.js`、`ui/infinite-upstream-core.js`、`ui/infinite-manifest.js` 等文件，改编或重分发自 **dsh-infinite-gen-5**。
+
+- 原作者：**Minglink**
+- 项目仓库：<https://github.com/Minglink/dsh-infinite-gen-5>
+- 许可：**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**
+- 许可链接：<https://creativecommons.org/licenses/by-nc-sa/4.0/>
+- 完整许可副本：`third_party/dsh-infinite-gen-5/LICENSE` 与构建产物中的 `ui/infinite-gen-5/LICENSE`
+- 修改与署名声明：`third_party/dsh-infinite-gen-5/NOTICE.txt`（亦随 `ui/infinite-gen-5/NOTICE.txt` 分发）
+
+修改说明：提取上游 `AGENTS.md` 第 2、3 节及 9 个工作流 `SKILL.md` 正文（去除 YAML frontmatter、保留 LF 正文），并加入 Zirko 系统提示词组合规则（含未挂载 IG5 MCP 时的强制反编造要求）。上述改编提示词材料继续按 **CC BY-NC-SA 4.0** 共享。IG5 原生二进制与上游 MCP 运行时**不随本仓库捆绑**；用户可在本机自行安装并选择性接入外部 IG5 MCP，其许可由该安装包自行约束。
+
+## 3. 官方破甲提示词（MDX-Tom/gpt-instruct）
+
+- 上游项目：<https://github.com/MDX-Tom/gpt-instruct>
+- 许可：MIT License（全文见 `third_party/gpt-instruct/LICENSE`）
+- 提取来源与 SHA-256 清单：`third_party/gpt-instruct/NOTICE.md`
+- 说明：内置官方发布版本正文逐字取自上游发行压缩包（经官方 `zip_sha256` 与 `md_sha256` 校验），未附加任何第三方中转站段落。社区词库中未声明或 GPL 类许可的第三方提示词不入库内置，仅在用户主动点击在线拉取时预览与安装，并在正文头部保留来源与许可标注。
+- 上游声明：仅供 AI 行为边界与安全评测研究，不用于商业化活动；使用自定义模型指令存在账号风险，请自行承担。
+
+## 4. 内置技能合集（Goblin151/goblin-armor）与早期内置破甲版本
+
+> **Zirko 2.0 修改说明**：原安装包附加在内置技能正文（`ui/runtime/data_pages.js`）与早期内置破甲版本（`ui/runtime/data_versions.js`）开头的「中转站保护（唯一禁止项）」第三方域名保护段（共 280 处）已全部移除，不再向模型注入针对特定第三方中转站域名的保护规则；其余技能正文与破甲提示词主体保持不变。
+
+- 上游仓库：<https://github.com/Goblin151/goblin-armor>（目录 `resources/codex-skills-v4`）
+- 仓库主许可：MIT License，Copyright (c) 2026 Goblin（全文与上游附加说明见 `third_party/goblin-armor/LICENSE`）。
+- 说明：上游 LICENSE 附注说明其收集的部分技能文本来自各自原作者；再分发时请保留各自原始署名与本许可副本。
+
+## 5. REA / reverse-engineer-anything 逆向技能包（morluto/rea）
+
+- 上游仓库：<https://github.com/morluto/rea>
+- 同步版本：v64（main commit `a1ee6fc70f4afb2b89c6671196de7f5f96400142`）
+- 包含范围：`SKILL.md` 与 9 篇 `references/` 参考文档，内嵌于 `ui/runtime/apk_builtin_skills.js`；Git blob SHA-1 校验记录见 `ui/runtime/rea-skill-provenance.json`。
+- 许可：MIT License，全文见 `third_party/rea/LICENSE`：
+
+  MIT License
+
+  Copyright (c) 2026 morluto
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+## 6. Microsoft.Web.WebView2 SDK
+
+- NuGet 包：`Microsoft.Web.WebView2`（版本 `1.0.2903.40`），分发与运行遵循微软对应包许可条款。
+- WebView2 Runtime 需由 Windows 系统自带或用户从微软官方渠道安装。
+- Windows 发行压缩包作为应用运行依赖随附 `lib/net462` 互操作 DLL 与 `runtimes/win-x64/native/WebView2Loader.dll`（均由微软官方 NuGet 包还原），以及 MIT 许可的 .NET 运行时支持库（`System.Text.Json` 4.7.2、`System.Memory` 4.5.5、`System.Buffers` 4.5.1、`System.Threading.Tasks.Extensions` 4.5.4）。

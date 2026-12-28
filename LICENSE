@@ -1,0 +1,36 @@
+Zirko License (Binary Distribution · Non-Commercial Use Only)
+Copyright (c) 2026 Zirko Contributors
+
+1. 授权范围
+   在遵守本条款与下方第三方许可的前提下，允许任何个人免费下载、安装和使用 Zirko 发布的
+   编译成品（Windows 可执行程序及发行压缩包）与配套文档，且仅可用于：
+     - 个人学习、研究与实验；
+     - 非商业的安全研究、授权测试、提示词工程与模型行为边界评测；
+     - 内部非商业工具使用。
+   允许为个人备份或在非商业场景下原样转发未修改的官方发行压缩包，但必须完整保留压缩包内的
+   全部版权、许可与第三方署名文件（LICENSE、THIRD_PARTY_NOTICES.md、third_party/）。
+
+2. 限制条款
+   - 非商业限制：未经版权持有人事先书面许可，禁止将 Zirko 成品或发行包用于任何商业用途，
+     包括但不限于销售、订阅收费、捆绑销售、付费课程或培训、商业托管服务、白标分发。
+   - 原样分发：公开再分发时不得删除或修改第三方署名与许可文本，不得冒称官方版本。
+   - 本项目仓库仅提供成品与说明文档，不授权任何人将闭源部分逆向还原为源码后进行商业分发。
+
+3. 第三方组件与提示词的优先适用
+   成品内包含或改编自若干第三方模块、提示词与技能文本，其版权与许可归各自原作者所有，
+   在 THIRD_PARTY_NOTICES.md 与 third_party/ 目录中列明。对相应模块而言，其原许可条款优先适用：
+     - 无限N代（dsh-infinite-gen-n）：非商业开源公益许可协议，含强制署名要求
+       （项目名、原作者 Minglink、仓库与论坛链接须在 README、界面中保留）。
+       全文见 third_party/dsh-infinite-gen-n/LICENSE。
+     - 无限5代（IG5 / dsh-infinite-gen-5）：CC BY-NC-SA 4.0（非商业、相同方式共享）。
+       全文见 third_party/dsh-infinite-gen-5/LICENSE。
+     - 官方破甲提示词 gpt-instruct：MIT License（上游声明仅限非商业研究用途）。
+       见 third_party/gpt-instruct/LICENSE 与 NOTICE.md。
+     - 内置技能合集与 REA 参考资料：MIT License。
+       见 third_party/goblin-armor/LICENSE 与 third_party/rea/LICENSE。
+     - Microsoft.Web.WebView2 SDK：遵循微软 NuGet 包自身许可条款。
+
+4. 合规与担保
+   本软件按“现状”提供，不附带任何明示或默示担保。使用者应自行遵守所在司法辖区的法律法规、
+   模型服务商的服务条款以及授权范围。破甲与提示词相关功能仅供授权安全研究、合规评测与学术研究使用，
+   作者不对任何滥用行为或由此造成的损失承担责任。

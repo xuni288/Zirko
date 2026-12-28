@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zirko 设计系统样张 · 浅色 · 钛银瓷白</title>
+  <link rel="icon" type="image/svg+xml" href="../brand/favicon.svg">
+  <style>
+:root{
+
+  --font-sans:"Inter","Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  --font-mono:"Cascadia Code","JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace;
+  --bg:#f3f5f8; --bg-panel:#fafbfd; --surface:#ffffff; --surface-2:#f6f8fa; --surface-3:#edf0f5;
+  --rail-bg:linear-gradient(180deg,#f1f3f7 0%,#e8ecf2 100%); --sidebar-bg:#f7f8fb;
+  --line:#dfe4ec; --line-soft:#e9edf3; --line-strong:#ccd3de;
+  --ink:#15181e; --ink-2:#49505e; --ink-3:#646b7a;
+  --primary:#232832; --primary-hi:#333b49; --primary-hover:#141821; --primary-ink:#ffffff;
+  --jade:#1c7c6e; --jade-strong:#146356; --jade-soft:#e6f4f1; --jade-line:#b9e1d9; --jade-glow:rgba(28,124,110,.13);
+  --blue:#2b63d9; --blue-soft:#edf3ff; --blue-line:#cad9fa;
+  --ok:#167344; --ok-soft:#ebf8f0; --ok-line:#bfe7cd;
+  --warn:#a35208; --warn-soft:#fff6e8; --warn-line:#f2d59e;
+  --err:#c32b2b; --err-soft:#fdf0ef; --err-line:#f4c6c3;
+  --code-bg:#f4f6f9; --code-ink:#232a36; --term-bg:#12161d; --term-ink:#d7e0ea;
+  --user-bg:#e9edf4; --hover:rgba(24,32,48,.055);
+  --shadow-xs:0 1px 2px rgba(18,24,38,.05);
+  --shadow-card:0 1px 2px rgba(18,24,38,.04),0 8px 24px -18px rgba(18,24,38,.18),inset 0 1px 0 rgba(255,255,255,.9);
+  --shadow-pop:0 18px 48px rgba(16,22,34,.16),0 4px 14px rgba(16,22,34,.08),0 0 0 1px rgba(16,22,34,.05);
+  --r-s:8px; --r-m:12px; --r-l:16px; --r-pill:999px; --dur:.16s; --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.018em}
+p{margin:0 0 8px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{cursor:not-allowed;opacity:.45}
+:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+code,kbd,.mono{font-family:var(--font-mono)}
+code{font-size:.88em;background:var(--code-bg);color:var(--code-ink);padding:1px 5px;border-radius:4px}
+kbd{font-size:10.5px;padding:1px 5px;border-radius:4px;background:var(--surface-3);color:var(--ink-3);border:1px solid var(--line)}
+svg.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.muted{color:var(--ink-3)} .sub{color:var(--ink-2)} .small{font-size:12px} .tiny{font-size:11px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Buttons (verbatim app.css) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:31px;padding:0 11px;border-radius:8px;font-size:12.5px;font-weight:500;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background var(--dur),border-color var(--dur)}
+.btn:hover{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+.btn.primary{background:linear-gradient(180deg,var(--primary-hi),var(--primary));color:var(--primary-ink);border-color:var(--primary)}
+.btn.primary:hover{background:var(--primary-hover)}
+.btn.jade{background:var(--jade);border-color:var(--jade);color:#fff}
+html[data-theme="dark"] .btn.jade{color:#101318;border-color:var(--jade)}
+.btn.soft{background:var(--surface-2);border-color:var(--line-soft);box-shadow:none}
+.btn.ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--ink-3)}
+.btn.ghost:hover{background:var(--hover);color:var(--ink)}
+.btn.danger{color:var(--err);border-color:var(--err-line);background:var(--err-soft)}
+.btn.sm{height:27px;padding:0 9px;font-size:11.5px;border-radius:7px}
+.btn.xs{height:23px;padding:0 7px;font-size:11px;border-radius:5px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;color:var(--ink-3);flex:none}
+.icon-btn:hover{background:var(--hover);color:var(--ink)}
+.icon-btn.on{background:var(--jade-soft);color:var(--jade)}
+
+/* Inputs, switches, badges (verbatim app.css) */
+.inp,.sel,textarea.inp{width:100%;height:33px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12.5px}
+textarea.inp{height:auto;min-height:72px;padding:8px 10px;resize:vertical;line-height:1.55}
+.inp:focus,.sel:focus,textarea.inp:focus{outline:none;border-color:var(--jade);box-shadow:0 0 0 3px var(--jade-glow)}
+.inp.demo-focus{border-color:var(--jade);box-shadow:0 0 0 3px var(--jade-glow)}
+.field{margin-bottom:13px}
+.field>label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.hint{font-size:11.5px;color:var(--ink-3);line-height:1.55}
+.sw{position:relative;display:inline-flex;width:32px;height:19px;flex:none;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw .track{position:absolute;inset:0;border-radius:999px;background:var(--line-strong);transition:background var(--dur)}
+.sw .track::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform var(--dur)}
+.sw input:checked+.track{background:var(--jade)}
+.sw input:checked+.track::after{transform:translateX(13px)}
+.badge{display:inline-flex;align-items:center;gap:4px;height:21px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:500;background:var(--surface-3);color:var(--ink-2);white-space:nowrap}
+.badge.jade{background:var(--jade-soft);color:var(--jade-strong)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.err{background:var(--err-soft);color:var(--err)}
+
+/* Layout & cards */
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.phead{background:var(--bg-panel);border-bottom:1px solid var(--line)}
+.phead-in{max-width:1120px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;gap:14px}
+.phead-in img{width:42px;height:42px;border-radius:11px;display:block}
+.phead nav{margin-left:auto;display:flex;gap:10px}
+section{padding:30px 0 6px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.sec-head h2{font-size:19px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-card);overflow:hidden}
+.pad{padding:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px}
+.sw-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-xs)}
+.sw-color{height:68px;border-bottom:1px solid var(--line-soft);position:relative}
+.sw-meta{padding:10px 12px}
+.sw-meta b{font-size:12.5px;display:block}
+.sw-meta code{font-size:11.5px;background:transparent;padding:0}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.type-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.type-row:last-child{border-bottom:0}
+
+/* Shell specimen */
+.shell-spec{display:grid;grid-template-columns:58px 210px minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;height:360px;box-shadow:var(--shadow-card)}
+.rail{background:var(--rail-bg);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:10px 6px;gap:5px}
+.brand-mark{width:36px;height:36px;border-radius:10px;margin-bottom:10px;overflow:hidden;box-shadow:0 4px 12px -4px rgba(20,26,36,.28)}
+.brand-mark img{width:100%;height:100%;display:block}
+.rnav{width:46px;height:46px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink-3);font-size:10px;font-weight:500;position:relative}
+.rnav svg.ic{width:17px;height:17px}
+.rnav.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-card);border:1px solid var(--line-soft)}
+.rnav.on::before{content:"";position:absolute;left:-6px;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--jade)}
+.side{background:var(--sidebar-bg);border-right:1px solid var(--line);padding:12px 10px;overflow:hidden}
+.topbar{height:49px;display:flex;align-items:center;gap:8px;padding:0 12px 0 10px;border-bottom:1px solid var(--line);background:var(--bg-panel)}
+.main-col{display:flex;flex-direction:column;background:var(--bg);height:100%;overflow:hidden}
+.body-area{flex:1;padding:20px 22px;overflow:hidden}
+.composer-zone{padding:8px 20px 12px;background:var(--bg)}
+.composer-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:10px 12px;box-shadow:0 12px 32px -20px rgba(18,26,40,.28)}
+.composer-ta{font-size:13.5px;color:var(--ink-3);min-height:20px}
+.sess{padding:8px 10px;border-radius:8px;margin-bottom:4px;font-size:12.5px;color:var(--ink-2)}
+.sess.on{background:var(--surface);border:1px solid var(--line-soft);color:var(--ink);box-shadow:var(--shadow-xs)}
+.topbar-divider{width:1px;height:20px;background:var(--line);margin:0 2px}
+
+/* Modal & elevation */
+.modal-static{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-pop);overflow:hidden;max-width:480px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:15px 19px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:15.5px}
+.modal-body{padding:16px 19px}
+.modal-foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;background:var(--surface-2)}
+.shadow-lv1{box-shadow:var(--shadow-card);border:1px solid var(--line)}
+.shadow-lv2{box-shadow:var(--shadow-pop);border:1px solid var(--line)}
+footer{max-width:1120px;margin:28px auto 0;padding:22px 28px 40px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:var(--ink-3);font-size:12px}
+footer a{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);text-decoration:none}
+@media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}.shell-spec{grid-template-columns:54px minmax(0,1fr)}.side{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+  </style>
+</head>
+<body>
+  <header class="phead">
+    <div class="phead-in">
+      <img src="../brand/zirko-icon.png" width="42" height="42" alt="Zirko 白瓷 Z 图标">
+      <div>
+        <h1 style="font-size:18px">Zirko 设计系统可视化样张</h1>
+        <div class="tiny sub">当前主题：浅色 · 钛银瓷白 ｜ tokens 直接来自 <code>frontend/src/styles/app.css</code></div>
+      </div>
+      <nav>
+        <a class="btn sm soft" href="../../DESIGN.md" style="text-decoration:none">查看 DESIGN.md</a>
+        <a class="btn sm primary" href="./preview-dark.html" style="text-decoration:none">切换到深色样张</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <div class="sec-head"><h2>色彩与角色 Color Palette</h2><span class="tiny muted">对比度基于 WCAG 2.1 相对亮度实测</span></div>
+      <div class="swatches"><div class="sw-card"><div class="sw-color" style="background:#F3F5F8"></div><div class="sw-meta"><b>--bg · 画布</b><div class="row" style="justify-content:space-between;margin-top:2px"><code>#F3F5F8</code><span class="tiny muted">主工作区背景</span></div></div></div><div class="sw-card"><div class="sw-color" style="background:#FFFFFF"></div><div class="sw-meta"><b>--surface · 釉面卡片</b><div class="row" style="justify-content:space-between;margin-top:2px"><code>#FFFFFF</code><span class="tiny muted">卡片与输入框表面</span></div></div></div><div class="sw-card"><div class="sw-color" style="background:#F6F8FA"></div><div class="sw-meta"><b>--surface-2 · 次表面</b><div class="row" style="justify-content:space-between;margin-top:2px"><code>#F6F8FA</code><span class="tiny muted">软按钮与表头</span></div></div></div><div class="sw-card"><div class="sw-color" style="background:#15181E"></div><div class="sw-meta"><b>--ink · 主文字</b><div class="row" style="justify-content:space-between;margin-top:2px"><code>#15181E</code><span class="tiny muted">标题与正文（17.78:1）</span></div></div></div><div class="sw-card"><div class="sw-color" style="background:#49505E"></div><div class="sw-meta"><b>--ink-2 · 次文字</b><div class="row" style="justify-content:space-between;margin-top:2px"><code>#49505E</code><span class="tiny muted">说明与按钮字（8.10:1）</span></div></div></div><div class="sw-card"><div class="sw-color" style="background:#646B7A"></div><div class="sw-meta"><b>--ink-3 · 辅助文字</b><div class="row" style="justify-content:space-between;margin-top:2px"><code>#646B7A</code><span class="tiny muted">元信息 AA（5.35:1）</span></div></div></div><div class="sw-card"><div class="sw-color" style="background:#232832"></div><div class="sw-meta"><b>--primary · 主 CTA</b><div class="row" style="justify-content:space-between;margin-top:2px"><code>#232832</code><span class="tiny muted">深钛主按钮（14.78:1）</span></div></div></div><div class="sw-card"><div class="sw-color" style="background:#1C7C6E"></div><div class="sw-meta"><b>--jade · 青瓷刃线</b><div class="row" style="justify-content:space-between;margin-top:2px"><code>#1C7C6E</code><span class="tiny muted">选中缝与焦点环（5.05:1）</span></div></div></div><div class="sw-card"><div class="sw-color" style="background:#E6F4F1"></div><div class="sw-meta"><b>--jade-soft · 青瓷浅底</b><div class="row" style="justify-content:space-between;margin-top:2px"><code>#E6F4F1</code><span class="tiny muted">徽标底（字 #146356）</span></div></div></div><div class="sw-card"><div class="sw-color" style="background:#DFE4EC"></div><div class="sw-meta"><b>--line · 发丝边框</b><div class="row" style="justify-content:space-between;margin-top:2px"><code>#DFE4EC</code><span class="tiny muted">1px 分隔与描边</span></div></div></div></div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>字体排印 Typography</h2><span class="tiny muted">零远程字体 · 系统字体栈</span></div>
+      <div class="card pad">
+        <div class="type-row"><div style="font-size:23px;font-weight:600;letter-spacing:-.018em">今天让 Zirko 做什么？</div><span class="mono tiny muted">Hero · 23px / 600 / -.018em</span></div>
+        <div class="type-row"><div style="font-size:15.5px;font-weight:600">审批与运行权限确认</div><span class="mono tiny muted">Modal H2 · 15.5px / 600</span></div>
+        <div class="type-row"><div style="font-size:14px;font-weight:600">组件分组标题</div><span class="mono tiny muted">Section · 14px / 600</span></div>
+        <div class="type-row"><div style="font-size:13px">正文默认 13px、行高 1.55：所有证据、工具输出与审批原因都以可读文字呈现。</div><span class="mono tiny muted">Body · 13px / 400 / 1.55</span></div>
+        <div class="type-row"><div class="mono" style="font-size:13px;color:var(--code-ink)">skills_read · path: references/playbook.md · 0 异常</div><span class="mono tiny muted">Mono · Cascadia Code 栈</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>按钮与交互状态 Buttons</h2><span class="tiny muted">反相主行动 · 青瓷不抢主 CTA</span></div>
+      <div class="card pad" style="display:flex;flex-direction:column;gap:16px">
+        <div class="row">
+          <button class="btn primary" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> 主按钮 Primary</button>
+          <button class="btn" type="button">默认按钮 Default</button>
+          <button class="btn soft" type="button">软按钮 Soft</button>
+          <button class="btn jade" type="button">青瓷确认 Jade</button>
+          <button class="btn ghost" type="button">幽灵 Ghost</button>
+          <button class="btn danger" type="button">危险 Danger</button>
+          <button class="btn" type="button" disabled>禁用 Disabled</button>
+        </div>
+        <div class="row">
+          <button class="btn sm primary" type="button">小号主按钮</button>
+          <button class="btn sm soft" type="button">小号软按钮</button>
+          <button class="btn xs" type="button">紧凑 XS</button>
+          <span class="topbar-divider" style="margin:0 6px"></span>
+          <button class="icon-btn" type="button" title="收藏" aria-label="收藏"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg></button>
+          <button class="icon-btn on" type="button" title="已开启" aria-label="已开启"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></button>
+          <span class="small sub" style="margin-left:8px">内联键盘提示：<kbd>Ctrl</kbd> + <kbd>K</kbd> 打开命令面板，<kbd>Alt</kbd> + <kbd>T</kbd> 切换主题</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>输入、开关与徽标 Forms & Badges</h2><span class="tiny muted">显式 label · 3px 青瓷焦点环</span></div>
+      <div class="grid-2">
+        <div class="card pad">
+          <div class="field"><label>接口地址 Base URL <small class="hint">必填</small></label><input class="inp demo-focus" value="https://api.example.com/v1" aria-label="接口地址演示"></div>
+          <div class="field"><label>模型名称（示例已模糊型号）</label><input class="inp" value="通用模型" aria-label="模型名称演示"><div class="hint" style="margin-top:5px">支持 OpenAI 兼容云端接口或本机自建的本地推理服务。</div></div>
+          <div class="field" style="margin-bottom:0"><label>补充说明</label><textarea class="inp" aria-label="补充说明演示">输入最多 4 张参考图片，支持 @ 引用工作区文件与 / 调用技能。</textarea></div>
+        </div>
+        <div class="card pad" style="display:flex;flex-direction:column;gap:16px">
+          <div class="row" style="justify-content:space-between"><span class="small">智能体工具循环（开启）</span><label class="sw"><input type="checkbox" checked aria-label="智能体开启演示"><span class="track"></span></label></div>
+          <div class="row" style="justify-content:space-between"><span class="small">自动审批 Shell 命令（关闭）</span><label class="sw"><input type="checkbox" aria-label="Shell 审批演示"><span class="track"></span></label></div>
+          <div style="border-top:1px solid var(--line-soft);padding-top:14px" class="row">
+            <span class="badge jade">破甲已启用</span>
+            <span class="badge ok">✓ SHA-256 一致</span>
+            <span class="badge warn">未声明许可</span>
+            <span class="badge err">已拒绝安装</span>
+            <span class="badge">MIT</span>
+          </div>
+          <div class="card" style="padding:12px 14px;background:var(--surface-2)">
+            <b class="small">状态不只靠颜色表达</b>
+            <p class="small sub" style="margin:4px 0 0">每个徽标都带可读文字或符号；错误提示附带具体原因与下一步处理入口。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>工作台骨架 Shell Composition</h2><span class="tiny muted">58px 轨道 + 侧栏 + 主区 + 悬浮输入岛</span></div>
+      <div class="shell-spec">
+        <div class="rail">
+          <div class="brand-mark"><img src="../brand/zirko-icon.png" width="36" height="36" alt="Zirko 轨道标志"></div>
+          <div class="rnav on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v11H8l-4 4V6z"/></svg><span>任务</span></div>
+          <div class="rnav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span>能力</span></div>
+          <div class="rnav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h10M18 8h2M4 16h3M11 16h9"/><circle cx="16" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg><span>策略</span></div>
+        </div>
+        <div class="side">
+          <button class="btn primary sm" type="button" style="width:100%;margin-bottom:10px">+ 新建会话</button>
+          <div class="sess on">会话行常驻操作 · 青瓷强调</div>
+          <div class="sess">代码审查与变更回滚</div>
+          <div class="sess">本地知识库问答整理</div>
+          <div class="sess muted">提示词装配预演</div>
+        </div>
+        <div class="main-col">
+          <div class="topbar">
+            <span style="font-weight:700;font-size:12px">Zirko</span>
+            <span class="sub small">/ 新会话</span>
+            <span style="flex:1"></span>
+            <span class="badge ok">已配置</span>
+            <span class="sel" style="width:104px;height:27px;font-size:11.5px;background:var(--surface);border:1px solid var(--line);border-radius:7px;display:inline-flex;align-items:center;padding:0 8px">通用模型</span>
+            <span class="topbar-divider"></span>
+            <span class="btn sm soft">浅色</span>
+          </div>
+          <div class="body-area">
+            <h3 style="font-size:16px;margin-bottom:6px">出站预览器：发送前先看见提示词</h3>
+            <p class="small sub">每次请求可预览最终装配的系统槽位、深度注入、世界书命中与正则脚本结果，拒绝「黑盒拼接」。</p>
+            <div class="row" style="margin-top:12px"><span class="badge jade">深度注入 深度=4</span><span class="badge">Author's Note</span><span class="badge ok">拒答守卫待命</span></div>
+          </div>
+          <div class="composer-zone">
+            <div class="composer-card">
+              <div class="composer-ta">给 Zirko 发送任务… 输入 / 调用技能，@ 引用文件</div>
+              <div class="row" style="justify-content:space-between;margin-top:8px"><span class="tiny muted">流式输出 · 手动审批</span><button class="btn xs primary" type="button">发送</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>模态框与阴影层级 Modal & Elevation</h2><span class="tiny muted">单一主 CTA · 遮罩退后</span></div>
+      <div class="grid-2">
+        <div class="modal-static" style="max-width:none">
+          <div class="modal-head"><h3>启用写前快照与权限模式</h3><button class="icon-btn" type="button" title="关闭" aria-label="关闭">×</button></div>
+          <div class="modal-body">
+            <p class="small sub">每次写入或删除文件前先保留快照，执行 <code>/rewind</code> 可原子回滚到任一检查点；恢复失败不会截断对话。</p>
+            <div class="row"><span class="badge jade">手动审批 Manual</span><span class="badge">Auto 限时免写弹窗</span><span class="badge warn">Plan 只读约束</span></div>
+          </div>
+          <div class="modal-foot"><button class="btn" type="button">取消</button><button class="btn primary" type="button">保存设置</button></div>
+        </div>
+        <div class="grid-2" style="grid-template-columns:1fr 1fr">
+          <div class="card pad shadow-lv1"><b class="small">Level 1 · --shadow-card</b><p class="tiny muted" style="margin:6px 0 0">卡片浮起：顶部 inset 釉光 + 负 spread 柔影</p></div>
+          <div class="card pad shadow-lv2"><b class="small">Level 3 · --shadow-pop</b><p class="tiny muted" style="margin:6px 0 0">弹层浮起：深扩散投影 + 1px 外轮廓环</p></div>
+          <div class="card pad" style="border-radius:8px"><b class="small">--r-s · 8px</b><p class="tiny muted" style="margin:6px 0 0">按钮与输入框</p></div>
+          <div class="card pad" style="border-radius:16px"><b class="small">--r-l · 16px</b><p class="tiny muted" style="margin:6px 0 0">模态框与输入岛</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../../DESIGN.md">
+      <img src="../brand/favicon.svg" width="20" height="20" alt="Zirko 图标">
+      Zirko（锆刃）设计系统 · 完整规则见 DESIGN.md
+    </a>
+    <span>Non-commercial · Titanium Porcelain &amp; Titanium Obsidian</span>
+  </footer>
+</body>
+</html>

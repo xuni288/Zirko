@@ -1,0 +1,22 @@
+# Release-only public repository: publish ONLY docs, licenses, and product media.
+# All local source code, tests, scripts, binaries, and build outputs remain untracked.
+/*
+!/README.md
+!/README.en.md
+!/DESIGN.md
+!/AGENTS.md
+!/LICENSE
+!/THIRD_PARTY_NOTICES.md
+!/.gitignore
+!/docs/
+!/third_party/
+
+# Extra safety: never stage archives, executables, or local docx reports
+/docs/*.docx
+*.zip
+*.exe
+*.dll
+*.7z
+*.log
+.DS_Store
+Thumbs.db

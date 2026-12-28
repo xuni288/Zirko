@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zirko 品牌标志规范 · Zirko Brand Kit</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <style>
+    :root {
+      --bg: #f3f5f8; --panel: #fafbfd; --surface: #ffffff; --line: #dfe4ec; --line-soft: #e9edf3;
+      --ink: #15181e; --ink-2: #49505e; --ink-3: #646b7a; --jade: #1c7c6e; --jade-soft: #e6f4f1;
+      --font: "Inter", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+      --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.6; }
+    a { color: var(--jade); text-decoration: none; }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .topbar-in { max-width: 1080px; margin: 0 auto; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; }
+    .lockup { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; letter-spacing: -.02em; font-size: 18px; }
+    .lockup svg { width: 26px; height: 26px; color: var(--ink); }
+    .lockup small { font-weight: 500; font-size: 12px; color: var(--ink-3); margin-left: 4px; letter-spacing: 0; }
+    main { max-width: 1080px; margin: 0 auto; padding: 40px 28px 64px; }
+    h1 { font-size: 30px; margin: 0 0 10px; letter-spacing: -.025em; line-height: 1.2; }
+    .lead { color: var(--ink-2); max-width: 70ch; margin: 0 0 32px; }
+    section { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+    h2 { font-size: 18px; margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .chip { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 170px; }
+    .chip.dark { background: #181d25; color: #eef1f6; border-color: #2a313d; }
+    .chip.dark .cap { color: #919baa; }
+    .cap { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+    .clearbox { padding: 32px; border: 1px dashed #1c7c6e; border-radius: 12px; background: #ffffff; display: inline-flex; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line-soft); }
+    th { color: var(--ink-2); font-weight: 600; background: var(--panel); }
+    code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    ul { margin: 6px 0 0; padding-left: 20px; color: var(--ink-2); }
+    footer { max-width: 1080px; margin: 0 auto; padding: 0 28px 40px; color: var(--ink-3); font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; }
+    footer a { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="lockup" href="./index.html" aria-label="Zirko 品牌首页">
+        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M5.5 6H26.5L13 22H26.5V26H5.5L19 10H5.5V6Z"/></svg>
+        Zirko <small>锆刃</small>
+      </a>
+      <span class="cap">Brand Kit · v2.0</span>
+    </div>
+  </header>
+  <main>
+    <h1>材质不是装饰，是结构。</h1>
+    <p class="lead">Zirko 标志取自氧化锆陶瓷刀片的意象：白瓷釉面承载稳定的视觉秩序，钛银棱面切出锐利的 Z 字，一条青瓷细线标记刃口。中文名「锆刃」因此而来。</p>
+
+    <section>
+      <h2>主标志与单色派生</h2>
+      <div class="grid">
+        <div class="chip">
+          <img src="./zirko-icon.png" width="104" height="104" alt="Zirko 白瓷方板棱面 Z 主图标">
+          <span class="cap">Master · 材质图标（UI / EXE / 任务栏）</span>
+        </div>
+        <div class="chip">
+          <svg width="64" height="64" viewBox="0 0 32 32" fill="currentColor" style="color:#15181e" aria-hidden="true"><path d="M5.5 6H26.5L13 22H26.5V26H5.5L19 10H5.5V6Z"/></svg>
+          <span class="cap">mark.svg · 单色 currentColor（文档 / 内联）</span>
+        </div>
+        <div class="chip dark">
+          <svg width="64" height="64" viewBox="0 0 32 32" fill="currentColor" style="color:#eef1f6" aria-hidden="true"><path d="M5.5 6H26.5L13 22H26.5V26H5.5L19 10H5.5V6Z"/></svg>
+          <span class="cap">深色表面 · #EEF1F6</span>
+        </div>
+        <div class="chip">
+          <div style="display:flex;gap:24px;align-items:flex-end">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" style="color:#232832" aria-hidden="true"><path d="M5.5 6H26.5L13 22H26.5V26H5.5L19 10H5.5V6Z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor" style="color:#232832" aria-hidden="true"><path d="M5.5 6H26.5L13 22H26.5V26H5.5L19 10H5.5L19 10H5.5V6Z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" style="color:#232832" aria-hidden="true"><path d="M5.5 6H26.5L13 22H26.5V26H5.5L19 10H5.5V6Z"/></svg>
+          </div>
+          <span class="cap">32 / 24 / 16 px 实尺寸检验</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>安全留白与横排组合</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+        <div class="clearbox">
+          <img src="./zirko-icon-64.png" width="56" height="56" alt="安全留白示意">
+        </div>
+        <div>
+          <p style="margin:0 0 6px;font-weight:600">最小安全区 = 标志宽度的 1/4</p>
+          <p class="cap" style="margin:0">文字不得侵入虚线边界；小尺寸（&lt; 24px）优先使用单色 mark.svg。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>色板与使用护栏</h2>
+      <table>
+        <thead><tr><th>名称</th><th>Hex</th><th>角色</th></tr></thead>
+        <tbody>
+          <tr><td>钛银瓷白 Porcelain</td><td><code>#F3F5F8</code> / <code>#FAFBFD</code></td><td>浅色画布与面板主基调</td></tr>
+          <tr><td>钛黑曜石 Obsidian</td><td><code>#101318</code> / <code>#181D25</code></td><td>深色画布与卡片主基调</td></tr>
+          <tr><td>青瓷刃线 Celadon</td><td><code>#1C7C6E</code> / <code>#58CCB3</code></td><td>激活指示、焦点环、品牌接缝线（克制使用）</td></tr>
+          <tr><td>棱面深钛 Titanium</td><td><code>#232832</code></td><td>主按钮与标志棱面</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>不要给标志添加紫色渐变、霓虹外发光或旋转角度；45° 斜切方向必须保持左上—右下或原标志方向。</li>
+        <li>不要拉伸、压扁标志，或在材质图标外再叠加厚边框（图标已自带钛银包边）。</li>
+        <li>浅色主按钮用深钛 <code>#232832</code>，深色主按钮反相为珍珠银 <code>#E8EDF4</code>——「反相主行动」是 Zirko 的核心辨识度。</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <a href="./index.html" aria-label="返回 Zirko 品牌首页">
+      <img src="./favicon.svg" width="20" height="20" alt="Zirko 图标">
+      Zirko（锆刃） · 详细 tokens 见根目录 DESIGN.md
+    </a>
+    <span>Non-commercial research &amp; evaluation</span>
+  </footer>
+</body>
+</html>

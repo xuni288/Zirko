@@ -1,0 +1,17 @@
+无限五代 (IG5) — Third-party notice and modification statement (CC BY-NC-SA 4.0)
+
+Upstream project: 无限五代 (IG5 / dsh-infinite-gen-5)
+Original author: Minglink
+Upstream repository: https://github.com/Minglink/dsh-infinite-gen-5
+Upstream version/tag: v1.7.0 (1.7.0)
+Upstream commit: dc9d5dc49f36f7a70e11ed5f45bd780dcdc2dff5
+License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+License text: ./LICENSE (verbatim) and https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Modifications made by the MilkCode project:
+1. Extracted the discipline sections (sections 2 and 3) from upstream AGENTS.md verbatim (line endings normalized to LF).
+2. Extracted SKILL.md bodies (YAML frontmatter parsed for description/labels; body text unchanged apart from LF normalization).
+3. Added a MilkCode adapter header and optional reference-document concatenation in ui/infinite-gen-5.js so the methodology can be injected into MilkCode system prompts, including a strict non-fabrication rule when IG5 MCP tools are not attached.
+4. Native IG5 binaries, MCP server runtime and third-party engine packages are NOT bundled; external IG5 MCP tools are optional and user-installed.
+
+License of adapted IG5 prompt/methodology material: these adapted materials are distributed under CC BY-NC-SA 4.0 (non-commercial, share-alike). Full license text is retained unchanged in ./LICENSE.
