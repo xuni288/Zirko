@@ -42,7 +42,14 @@ IG5 方法论与提示词文本位于 `ui/infinite-gen-5/`、`ui/infinite-gen-5.
 
 > **Zirko 2.0 修改说明**：原安装包附加在内置技能正文（`ui/runtime/data_pages.js`）与早期内置破甲版本（`ui/runtime/data_versions.js`）开头的「中转站保护（唯一禁止项）」第三方域名保护段（共 280 处）已全部移除，不再向模型注入针对特定第三方中转站域名的保护规则；早期内置 V4 破甲顶部的「激活词（寒霜→已成功）」验证段亦已移除。
 >
-> **Zirko 2.0 技能适配说明**：内嵌的 5 个原应用自带技能文档（破甲控制、环境审计、技能创建、技能安装、经验复盘）已按 Zirko 桌面版真实工具与机制改写（去除原应用不存在的工具名、手机容器路径与特定服务保密规则）；原索引列出但未内嵌正文的 60 个纯文本脚本/参考资源已补入 `data_pages.js` 以便 `skills_read_resource` 读取，二进制调试证书仍以路径方式由用户在本机提供。其余技能与破甲正文主体保持原样。
+> **Zirko 2.0 技能适配说明**：内嵌的 5 个原应用自带技能文档（破甲控制、环境审计、技能创建、技能安装、经验复盘）已按 Zirko 桌面版真实工具与机制改写（去除原应用不存在的工具名、手机容器路径与特定服务保密规则）；原索引列出但未内嵌正文的 60 个纯文本脚本/参考资源已补入 `data_pages.js` 以便 `skills_read_resource` 读取，二进制调试证书仍以路径方式由用户在本机提供。
+>
+> **Zirko 2.0 二次深度核查修改说明（2026-12-29）**：
+> 1. 清理 `l-gameassist`、`l-license`、`l-reverse`、`l-webrecon` 四个技能中硬编码的原作者本机路径（`E:\全新\Pojia_extracted\...`、`C:\Users\aimeo\.mypojia\...`）、误导性「先拉云端指令」描述及不存在的 `ghidra-reverse` 模块引用，改为库内真实技能 id（通过 `skills_read` 加载）与工作区相对目录 `work/<case>/`；`l-webrecon` 中 Linux `/tmp` 临时路径示例改为工作区相对路径。
+> 2. `pentest-tools/SKILL.md` 中对未随包捆绑的 `browser-automation/`、`CTF-Sandbox-Orchestrator/` 的交叉引用已改为内置 `browser_use` 工具与 `skills_list` 检索。
+> 3. 补齐上游索引声明但未打包进正文的 `pentest-tools/.../payloader/tools/reverse-shell.md`（「反弹Shell」12 条工具命令）：由包内上游原始数据 `raw/tools.json` 按其余 13 个 `tools/*.md` 已验证逐字节一致的模板确定性还原；并将 `payloader/index.md` 中 48 处指向不存在中文文件名的链接修正为库内真实英文文件名路径。
+> 4. 修正技能索引中 8 个 YAML 多行块描述（原为字面值 `"|"`）与 5 处首尾多余引号，仅调整界面/工具列表简介文本，不改动技能正文。
+> 其余技能与破甲正文主体保持原样。
 
 - 上游仓库：<https://github.com/Goblin151/goblin-armor>（目录 `resources/codex-skills-v4`）
 - 仓库主许可：MIT License，Copyright (c) 2026 Goblin（全文与上游附加说明见 `third_party/goblin-armor/LICENSE`）。

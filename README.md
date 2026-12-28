@@ -26,7 +26,7 @@
 
 | 文件 | 说明 | 下载 |
 |---|---|---|
-| `Zirko-2.0.0-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.0 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip)** |
+| `Zirko-2.0.0-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.1 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip)** |
 | SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64-files.sha256) |
 | 全部版本 | 历史版本与 Release 说明 | [Releases 页面](https://github.com/xuni288/Zirko/releases) |
 
@@ -58,7 +58,7 @@
     </td>
     <td width="50%">
       <img src="./docs/screenshots/05-skills-library.webp" width="100%" alt="内置技能库检索与详情启停">
-      <p align="center"><sub><b>能力库</b>：349 项内置技能索引、按需启停与一键追加</sub></p>
+      <p align="center"><sub><b>能力库</b>：70 个内置主技能、350 条分类索引，默认主技能视图与一键追加</sub></p>
     </td>
   </tr>
 </table>
@@ -121,7 +121,7 @@ Zirko 的名字取自 **zirconia（氧化锆陶瓷）**——硬度仅次于金�
 - **写前快照与原子回滚**：写入文件前自动保留原文快照；`/rewind` 或气泡「回退到此」支持恢复文件并截断后续对话——任一文件恢复失败时不截断消息，避免文件与上下文对不上。
 - **生命周期 Hooks**：`post_write_file` 钩子在写文件后自动执行自定义命令，把标准输出/错误回传给模型，非零退出码标记工具失败促使模型自修。
 - **轨迹与分叉**：右侧「轨迹」标签记录装配摘要（命中世界书、深度注入、正则名）、工具参数/结果/耗时与拒答重试，支持任意节点「从这里分叉」。
-- **349 项内置技能 + REA 完整技能包**：内置技能索引支持按分类/关键词检索与单独启停；REA 逆向技能为官方 v64 完整包（`SKILL.md` + 9 篇参考资料，Git blob SHA-1 校验同步），界面可直接切换阅读参考资料正文。
+- **70 个内置主技能与 350 条分类索引 + REA 完整技能包**：技能库默认展示真正的主技能（可一键切换含参考资料的全部索引），`skills_list` 默认只列主技能并支持 `scope=all` 检索参考资料，支持分类/关键词检索与单独启停；REA 逆向技能为官方 v64 完整包（`SKILL.md` + 9 篇参考资料，Git blob SHA-1 校验同步），界面可直接切换阅读参考资料正文。
 - **插件中心**：插件包 = 技能（含附属文件）+ 可选提示词 + 可选 MCP 服务；支持本地目录、ZIP、JSON 清单、GitHub 地址直接下载安装，兼容 `.claude-plugin/plugin.json` 与 `.mcp.json`，安装前审查弹窗、卸载二次确认。
 - **MCP 连接**：支持 Streamable HTTP（走宿主免 CORS 桥）与 STDIO 持久子进程会话（复用进程池、透传 `cwd`/`env`/上游 `instructions`），模型调用 MCP 工具时在对话流内弹出审批卡。
 

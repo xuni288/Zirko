@@ -25,7 +25,7 @@
 
 | Asset | Description | Link |
 |---|---|---|
-| `Zirko-2.0.0-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.0 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip)** |
+| `Zirko-2.0.0-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.1 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip)** |
 | SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64-files.sha256) |
 | All releases | Version history and release notes | [Releases page](https://github.com/xuni288/Zirko/releases) |
 
@@ -57,7 +57,7 @@
     </td>
     <td width="50%">
       <img src="./docs/screenshots/05-skills-library.webp" width="100%" alt="Built-in skill library with per-skill toggles">
-      <p align="center"><sub><b>Skills Library</b> — 349 indexed skills with per-skill control</sub></p>
+      <p align="center"><sub><b>Skills Library</b> — 70 primary built-in skills with per-skill control</sub></p>
     </td>
   </tr>
 </table>
@@ -100,7 +100,7 @@ The name comes from **zirconia (zirconium dioxide)** ceramic, used to make hard,
   - Pre-write snapshots and `/rewind` atomic rollback (restores files and truncates messages only if every file restore succeeds).
   - `post_write_file` hooks with stdout/stderr feedback to the model, inline MCP approval cards, trajectory inspection and **branch from here** forking.
 - **Skills, plugins & MCP**
-  - 349 indexed built-in skills plus the full official REA skill bundle (v64, `SKILL.md` + 9 reference files, verified by Git blob SHA-1) with an in-app reference viewer.
+  - 70 primary built-in skills (350 total index entries, main-skill-first views and skill-scoped `skills_list`) plus the full official REA skill bundle (v64, `SKILL.md` + 9 reference files, verified by Git blob SHA-1) with an in-app reference viewer.
   - Plugin packages (skills + prompt + MCP) from folders, ZIP, JSON manifests, Claude `.claude-plugin/plugin.json`, or direct GitHub URLs, with install review and uninstall confirmation.
   - HTTP MCP (via CORS-free native bridge) and persistent STDIO sessions with pooled processes.
 - **Daily workflow polish**
