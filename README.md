@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.2"><img src="https://img.shields.io/badge/Release-v2.0.2-1C7C6E?style=flat-square" alt="Release v2.0.2"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.3"><img src="https://img.shields.io/badge/Release-v2.0.3-1C7C6E?style=flat-square" alt="Release v2.0.3"></a>
     <a href="https://github.com/xuni288/Zirko/releases"><img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64"></a>
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-非商业使用-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -26,8 +26,8 @@
 
 | 文件 | 说明 | 下载 |
 |---|---|---|
-| `Zirko-2.0.2-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.1 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.2/Zirko-2.0.2-win-x64.zip)** |
-| SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.2/Zirko-2.0.2-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.2/Zirko-2.0.2-win-x64-files.sha256) |
+| `Zirko-2.0.3-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.1 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.3/Zirko-2.0.3-win-x64.zip)** |
+| SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.3/Zirko-2.0.3-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.3/Zirko-2.0.3-win-x64-files.sha256) |
 | 全部版本 | 历史版本与 Release 说明 | [Releases 页面](https://github.com/xuni288/Zirko/releases) |
 
 **三步运行：**
@@ -195,6 +195,13 @@ Zirko 的根目录包含一份符合 Stitch 规范（与 [`VoltAgent/awesome-des
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko 钛银瓷白与钛黑曜石双主题设计样张对比">
 </div>
 
+## v2.0.3 更新摘要
+
+- **24 项真实用户场景缺陷修复**：基于 6 组真实用户画像（附件对话、编程 Agent、多任务并发定时、技能插件 MCP、设置协议备份、浏览器与提示词工程）的实机测试集中修复了日常操作体验问题，包括：中文 Windows 下新建文件快照识别错误导致回滚后文件残留、本地模型「自定义接口」被默认端口 Ollama 错误劫持、「本会话允许同类」白名单实际跨会话全局生效、带附件消息回退后重发丢附件四个 P1 问题，以及 0 字节附件上传、单引号与 emoji 特殊文件名路径、>50MiB 附件持久失败提示、暂存 chip 按会话隔离、上下文用量计入附件注入等 20 项体验与健壮性修复。
+- **MCP、插件与自动化健壮性提升**：关闭最后一个 MCP 后自动回收持久后台子进程；挂起无响应的 STDIO MCP 探测超时缩短至约 8 秒并给出可见失败提示与状态行；插件 JSON 导入正确展示被跳过的 MCP，`env` 环境变量净化改为单独提示而不再误标为「将被跳过」，插件支持 `npx` 等命令名；定时任务失败后助手气泡标记错误并写入执行历史，流式中途刷新按「已停止」处理而非误报失败；4 位及以上纯字母凭据密码纳入备份导出脱敏。
+- **彻底移除半成品「语音输入」**：删除输入框麦克风听写按钮及后端 `desktop.listen`、桌面悬浮小窗未接入前端处理的死「听写」按钮与环境自检中的麦克风检测项，消除 20 秒空等超时与误导性报错；保留消息气泡上的本地「朗读」文字转语音功能。
+- **回归测试补强**：新增固化上述用户场景修复的隔离实机回归脚本（本地测试体系覆盖 24 项验证，并保留 v2.0.2 全部回归）。仅发布编译成品，仓库不含源码。
+
 ## v2.0.2 更新摘要
 
 - **全格式附件上传（Agent 附件）**：上传按钮不再限制图片格式，支持点击选择、拖拽到输入区或直接粘贴任意格式文件（文档、代码、CSV、PDF、Office、压缩包、音视频、图片等）；PNG/JPEG/WebP 图片继续作为视觉附件，其余文件分块保存至工作区 `.zirko/attachments/`（单文件上限 50 MiB，单条消息最多 12 个文件附件）。文本/代码附件正文直接注入模型上下文，二进制附件注入磁盘路径供 Agent 用工具解析；后续追问轮次保留附件路径索引；支持文件名安全清洗、永不覆盖已有同名文件与队列/重新生成携带附件。
@@ -243,5 +250,5 @@ Zirko 整体采用**非商业使用许可**（见 [`LICENSE`](./LICENSE)），�
 ---
 
 <div align="center">
-  <sub><b>Zirko · 锆刃</b> — Porcelain over Titanium · v2.0.2 ｜ <a href="#readme-top">回到顶部</a> ｜ <a href="./README.en.md">English README</a></sub>
+  <sub><b>Zirko · 锆刃</b> — Porcelain over Titanium · v2.0.3 ｜ <a href="#readme-top">回到顶部</a> ｜ <a href="./README.en.md">English README</a></sub>
 </div>

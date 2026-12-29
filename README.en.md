@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.2"><img src="https://img.shields.io/badge/Release-v2.0.2-1C7C6E?style=flat-square" alt="Release v2.0.2"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.3"><img src="https://img.shields.io/badge/Release-v2.0.3-1C7C6E?style=flat-square" alt="Release v2.0.3"></a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64">
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--commercial-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -25,8 +25,8 @@
 
 | Asset | Description | Link |
 |---|---|---|
-| `Zirko-2.0.2-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.1 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.2/Zirko-2.0.2-win-x64.zip)** |
-| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.2/Zirko-2.0.2-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.2/Zirko-2.0.2-win-x64-files.sha256) |
+| `Zirko-2.0.3-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.1 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.3/Zirko-2.0.3-win-x64.zip)** |
+| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.3/Zirko-2.0.3-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.3/Zirko-2.0.3-win-x64-files.sha256) |
 | All releases | Version history and release notes | [Releases page](https://github.com/xuni288/Zirko/releases) |
 
 **Quick start:**
@@ -132,6 +132,13 @@ Zirko ships a complete [`DESIGN.md`](./DESIGN.md) following the Stitch 9-section
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko light and dark design system preview">
 </div>
 
+## v2.0.3 Highlights
+
+- **24 fixes from simulated real-user testing**: informed by six live WebView2 user-persona test swarms (attachments & chat, coding agent, multi-task concurrency & schedules, skills/plugins/MCP, settings/protocols/backup, browser & prompt engineering). P1 fixes include new-file snapshot rollback on Chinese Windows, local custom URL being hijacked by default-port Ollama, "allow for this session" whitelist leaking across chats, and attachment loss on rewind. Also fixes 0-byte attachments, apostrophe/emoji filenames, persistent >50 MiB error chips, per-chat staged chips, and context meter attachment accounting, plus MCP/plugin/schedule improvements.
+- **MCP, plugin & schedule reliability**: disabling the last MCP prunes background STDIO processes; hanging STDIO probes degrade in ~8s with visible error feedback; JSON plugin imports preserve skipped-MCP notices, env sanitization is shown separately from skipped services, and plugin `npx` commands are supported; failed schedules mark bubble error and record history; mid-stream page reload is treated as stopped; 4+ char alphabetic credential passwords are redacted from backups.
+- **Removed half-baked voice input**: removed the composer microphone dictation button, backend `desktop.listen`, the unwired floating bubble dictation button, and microphone environment checks; kept the working local "朗读" text-to-speech read-aloud button on assistant messages.
+- **Regression suite**: added a permanent isolated real-host regression suite for these user-scenario fixes (test harness only, not shipped or committed as source).
+
 ## v2.0.2 Highlights
 
 - **Universal file attachments for agents**: the attach button no longer restricts formats — click to pick, drag-and-drop onto the composer, or paste any file type (docs, code, CSV, PDF, Office, archives, media, images, etc.). PNG/JPEG/WebP images still attach as visual inputs; other files are staged in chunks into `.zirko/attachments/` in the workspace (up to 50 MiB per file, 12 file attachments per message). Text/code attachments are inlined into model context, binary attachments carry disk paths for agent tools to parse, follow-up turns keep attachment path indexes, and staged files are sanitized and never overwrite existing files.
@@ -180,5 +187,5 @@ Additional third-party components:
 ---
 
 <div align="center">
-  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.2 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
+  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.3 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
 </div>
