@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.1"><img src="https://img.shields.io/badge/Release-v2.0.1-1C7C6E?style=flat-square" alt="Release v2.0.1"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.2"><img src="https://img.shields.io/badge/Release-v2.0.2-1C7C6E?style=flat-square" alt="Release v2.0.2"></a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64">
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--commercial-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -25,8 +25,8 @@
 
 | Asset | Description | Link |
 |---|---|---|
-| `Zirko-2.0.1-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.1 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.1/Zirko-2.0.1-win-x64.zip)** |
-| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.1/Zirko-2.0.1-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.1/Zirko-2.0.1-win-x64-files.sha256) |
+| `Zirko-2.0.2-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.1 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.2/Zirko-2.0.2-win-x64.zip)** |
+| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.2/Zirko-2.0.2-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.2/Zirko-2.0.2-win-x64-files.sha256) |
 | All releases | Version history and release notes | [Releases page](https://github.com/xuni288/Zirko/releases) |
 
 **Quick start:**
@@ -132,6 +132,13 @@ Zirko ships a complete [`DESIGN.md`](./DESIGN.md) following the Stitch 9-section
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko light and dark design system preview">
 </div>
 
+## v2.0.2 Highlights
+
+- **Universal file attachments for agents**: the attach button no longer restricts formats — click to pick, drag-and-drop onto the composer, or paste any file type (docs, code, CSV, PDF, Office, archives, media, images, etc.). PNG/JPEG/WebP images still attach as visual inputs; other files are staged in chunks into `.zirko/attachments/` in the workspace (up to 50 MiB per file, 12 file attachments per message). Text/code attachments are inlined into model context, binary attachments carry disk paths for agent tools to parse, follow-up turns keep attachment path indexes, and staged files are sanitized and never overwrite existing files.
+- **Encoding-aware file tools & binary guard**: `read_file` auto-detects UTF-8 (with/without BOM), UTF-16 LE/BE and GBK, and returns a clear notice on binary files instead of garbled text; `grep_search` works on GBK Chinese files; `edit_file` preserves original encoding and BOM on write-back.
+- **Persistent workspace selection**: a manually chosen workspace is remembered across restarts, "reset to default" clears the saved preference, `ZIRKO_WORKSPACE_DIR` still takes precedence when set, and a missing saved directory falls back safely to the default workspace.
+- **Regression test coverage**: local isolated real-host regression tests now lock in `edit_file`, `grep_search`, `glob_files`, non-modal approval heartbeats, background shell jobs, `subagent` depth limits and all new v2.0.2 behaviors (compiled binaries only; no source code published).
+
 ## v2.0.1 Highlights
 
 - **Native window chrome drag**: switched frameless dragging to native OS window drag with a 4px click-vs-drag threshold and maximized restore work-area clamping across topbar, rail header and sidebar header; disabled drag ghosts on brand marks and images.
@@ -173,5 +180,5 @@ Additional third-party components:
 ---
 
 <div align="center">
-  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.1 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
+  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.2 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
 </div>

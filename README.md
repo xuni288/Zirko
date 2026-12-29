@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.1"><img src="https://img.shields.io/badge/Release-v2.0.1-1C7C6E?style=flat-square" alt="Release v2.0.1"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.2"><img src="https://img.shields.io/badge/Release-v2.0.2-1C7C6E?style=flat-square" alt="Release v2.0.2"></a>
     <a href="https://github.com/xuni288/Zirko/releases"><img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64"></a>
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-非商业使用-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -26,8 +26,8 @@
 
 | 文件 | 说明 | 下载 |
 |---|---|---|
-| `Zirko-2.0.1-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.1 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.1/Zirko-2.0.1-win-x64.zip)** |
-| SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.1/Zirko-2.0.1-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.1/Zirko-2.0.1-win-x64-files.sha256) |
+| `Zirko-2.0.2-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.1 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.2/Zirko-2.0.2-win-x64.zip)** |
+| SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.2/Zirko-2.0.2-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.2/Zirko-2.0.2-win-x64-files.sha256) |
 | 全部版本 | 历史版本与 Release 说明 | [Releases 页面](https://github.com/xuni288/Zirko/releases) |
 
 **三步运行：**
@@ -195,6 +195,13 @@ Zirko 的根目录包含一份符合 Stitch 规范（与 [`VoltAgent/awesome-des
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko 钛银瓷白与钛黑曜石双主题设计样张对比">
 </div>
 
+## v2.0.2 更新摘要
+
+- **全格式附件上传（Agent 附件）**：上传按钮不再限制图片格式，支持点击选择、拖拽到输入区或直接粘贴任意格式文件（文档、代码、CSV、PDF、Office、压缩包、音视频、图片等）；PNG/JPEG/WebP 图片继续作为视觉附件，其余文件分块保存至工作区 `.zirko/attachments/`（单文件上限 50 MiB，单条消息最多 12 个文件附件）。文本/代码附件正文直接注入模型上下文，二进制附件注入磁盘路径供 Agent 用工具解析；后续追问轮次保留附件路径索引；支持文件名安全清洗、永不覆盖已有同名文件与队列/重新生成携带附件。
+- **文件编码自适应与二进制保护**：`read_file` 自动识别 UTF-8（含 BOM）、UTF-16 LE/BE 与 GBK 编码，遇到二进制文件返回明确提示而不再输出乱码；`grep_search` 支持检索 GBK 中文文件；`edit_file` 编辑非 UTF-8 文件后按原编码与 BOM 写回。
+- **工作区记忆**：手动切换工作区后自动记住目录，重启软件后保持；「恢复默认」会清除记忆并回到默认目录；显式 `ZIRKO_WORKSPACE_DIR` 环境变量仍优先；保存的目录若已不存在则安全回退默认工作区。
+- **回归测试补强**：本地测试体系补齐了 `edit_file`、`grep_search`、`glob_files`、非模态审批心跳、后台 Shell、`subagent` 深度限制以及上述新特性的隔离实机回归（仅发布成品，仓库不含源码）。
+
 ## v2.0.1 更新摘要
 
 - **原生窗口交互修复**：无边框窗口改用系统原生跟手拖动（含 4px 拖动阈值与最大化拖离工作区边界保护），顶栏、左轨头与侧栏头均可拖动，标志图标与图片禁用浏览器拖拽幽灵。
@@ -236,5 +243,5 @@ Zirko 整体采用**非商业使用许可**（见 [`LICENSE`](./LICENSE)），�
 ---
 
 <div align="center">
-  <sub><b>Zirko · 锆刃</b> — Porcelain over Titanium · v2.0.1 ｜ <a href="#readme-top">回到顶部</a> ｜ <a href="./README.en.md">English README</a></sub>
+  <sub><b>Zirko · 锆刃</b> — Porcelain over Titanium · v2.0.2 ｜ <a href="#readme-top">回到顶部</a> ｜ <a href="./README.en.md">English README</a></sub>
 </div>
