@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Release-v2.0.0-1C7C6E?style=flat-square" alt="Release v2.0.0"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.1"><img src="https://img.shields.io/badge/Release-v2.0.1-1C7C6E?style=flat-square" alt="Release v2.0.1"></a>
     <a href="https://github.com/xuni288/Zirko/releases"><img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64"></a>
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-非商业使用-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -26,8 +26,8 @@
 
 | 文件 | 说明 | 下载 |
 |---|---|---|
-| `Zirko-2.0.0-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.1 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip)** |
-| SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64-files.sha256) |
+| `Zirko-2.0.1-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.1 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.1/Zirko-2.0.1-win-x64.zip)** |
+| SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.1/Zirko-2.0.1-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.1/Zirko-2.0.1-win-x64-files.sha256) |
 | 全部版本 | 历史版本与 Release 说明 | [Releases 页面](https://github.com/xuni288/Zirko/releases) |
 
 **三步运行：**
@@ -195,6 +195,13 @@ Zirko 的根目录包含一份符合 Stitch 规范（与 [`VoltAgent/awesome-des
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko 钛银瓷白与钛黑曜石双主题设计样张对比">
 </div>
 
+## v2.0.1 更新摘要
+
+- **原生窗口交互修复**：无边框窗口改用系统原生跟手拖动（含 4px 拖动阈值与最大化拖离工作区边界保护），顶栏、左轨头与侧栏头均可拖动，标志图标与图片禁用浏览器拖拽幽灵。
+- **内联审批与白名单体系**：日常文件写入/编辑、Shell 命令与 MCP `tools/call` 改为全局应用内审批卡（支持彩色差异预览、`allow_once`、本会话规则与 `cmd_prefix` / `fs_write_glob` / `mcp_tool` 校验白名单，自动拦截 Shell 元字符与高危命令前缀）；仅提权动作保留 Windows 原生确认框。
+- **智能体工具与工程能力升级**：新增 `edit_file`、`grep_search`、`glob_files`、`read_file` 行区间读取、后台 Shell 作业控制、彩色 `DiffView`、`git.status` 变更视图及受控 `subagent` 子代理执行（禁止递归、严格遵守 Plan 只读）。
+- **多会话真并发与协议完善**：支持最多 4 个会话并发运行、配置快照隔离与定向停止；完善 Anthropic 扩展思考签名往返、推理强度与输出上限参数、项目分层规则与记忆回填，并收紧 MCP `.cmd`/`.bat` 批处理参数校验。
+
 ## v2.0.0 更新摘要
 
 - **定名与定版**：软件正式定名 **Zirko（锆刃）**，定档 **V2.0**（`2.0.0.0`）；全新白瓷方板 + 棱面 Z + 青瓷嵌线材质图标覆盖 EXE、任务栏、托盘、左轨与空状态。
@@ -229,5 +236,5 @@ Zirko 整体采用**非商业使用许可**（见 [`LICENSE`](./LICENSE)），�
 ---
 
 <div align="center">
-  <sub><b>Zirko · 锆刃</b> — Porcelain over Titanium · v2.0.0 ｜ <a href="#readme-top">回到顶部</a> ｜ <a href="./README.en.md">English README</a></sub>
+  <sub><b>Zirko · 锆刃</b> — Porcelain over Titanium · v2.0.1 ｜ <a href="#readme-top">回到顶部</a> ｜ <a href="./README.en.md">English README</a></sub>
 </div>

@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Release-v2.0.0-1C7C6E?style=flat-square" alt="Release v2.0.0"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.1"><img src="https://img.shields.io/badge/Release-v2.0.1-1C7C6E?style=flat-square" alt="Release v2.0.1"></a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64">
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--commercial-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -25,8 +25,8 @@
 
 | Asset | Description | Link |
 |---|---|---|
-| `Zirko-2.0.0-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.1 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip)** |
-| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.0/Zirko-2.0.0-win-x64-files.sha256) |
+| `Zirko-2.0.1-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.1 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.1/Zirko-2.0.1-win-x64.zip)** |
+| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.1/Zirko-2.0.1-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.1/Zirko-2.0.1-win-x64-files.sha256) |
 | All releases | Version history and release notes | [Releases page](https://github.com/xuni288/Zirko/releases) |
 
 **Quick start:**
@@ -132,6 +132,13 @@ Zirko ships a complete [`DESIGN.md`](./DESIGN.md) following the Stitch 9-section
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko light and dark design system preview">
 </div>
 
+## v2.0.1 Highlights
+
+- **Native window chrome drag**: switched frameless dragging to native OS window drag with a 4px click-vs-drag threshold and maximized restore work-area clamping across topbar, rail header and sidebar header; disabled drag ghosts on brand marks and images.
+- **In-app approval overlay & rule whitelist**: daily file edits/writes, shell commands and MCP `tools/call` now route through a global in-app approval card with colored diff preview, `allow_once`, session rules and strict `cmd_prefix` / `fs_write_glob` / `mcp_tool` validation (rejecting shell metacharacters and high-risk prefixes); privilege escalations remain on native Windows confirmations.
+- **Upgraded agent tools & workflow**: added `edit_file`, `grep_search`, `glob_files`, line-range `read_file`, background shell job management, colored `DiffView`, Inspector `git.status`, and depth-limited `subagent` execution (no recursion, strictly gated under Plan mode).
+- **True multi-chat concurrency & protocol polish**: up to 4 concurrent chats with isolated run configs and targeted Stop; preserved Anthropic extended-thinking signatures across tool rounds, added reasoning/output controls, scoped project rules & memory handling, and hardened MCP `.cmd`/`.bat` argument validation.
+
 ## v2.0.0 Highlights
 
 - Official rebrand to **Zirko（锆刃）** and version lock **V2.0** (`2.0.0.0`) with a new porcelain-and-titanium Z icon across EXE, taskbar, tray and UI.
@@ -166,5 +173,5 @@ Additional third-party components:
 ---
 
 <div align="center">
-  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.0 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
+  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.1 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
 </div>
