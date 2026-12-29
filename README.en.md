@@ -100,7 +100,7 @@ The name comes from **zirconia (zirconium dioxide)** ceramic, used to make hard,
   - Pre-write snapshots and `/rewind` atomic rollback (restores files and truncates messages only if every file restore succeeds).
   - `post_write_file` hooks with stdout/stderr feedback to the model, inline MCP approval cards, trajectory inspection and **branch from here** forking.
 - **Skills, plugins & MCP**
-  - 70 primary built-in skills (350 total index entries, main-skill-first views and skill-scoped `skills_list`) plus the full official REA skill bundle (v64, `SKILL.md` + 9 reference files, verified by Git blob SHA-1) with an in-app reference viewer.
+  - 70 primary built-in skills (356 total index entries, main-skill-first views and skill-scoped `skills_list`) plus the full official REA skill bundle (v64, `SKILL.md` + 9 reference files, verified by Git blob SHA-1) with an in-app reference viewer.
   - Plugin packages (skills + prompt + MCP) from folders, ZIP, JSON manifests, Claude `.claude-plugin/plugin.json`, or direct GitHub URLs, with install review and uninstall confirmation.
   - HTTP MCP (via CORS-free native bridge) and persistent STDIO sessions with pooled processes.
 - **Daily workflow polish**

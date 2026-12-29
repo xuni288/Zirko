@@ -6,7 +6,7 @@
 - 提取方式：直接下载上游对应 `zip_path` 发行压缩包并解压取出 `md` 正文，未修改任何提示词文本，未附加任何第三方中转站保护段落；写入前已逐一核对官方清单中的 `zip_sha256` 与 `md_sha256` 全部一致。
 - 上游声明：仅限 AI 行为边界与安全评测研究，不用于任何商业化活动；使用自定义模型指令存在账号风险，请自行承担。
 
-| MilkCode 版本 ID | 上游压缩包 | 上游版本 ID | 上游 md SHA-256 | 上游状态 |
+| Zirko 版本 ID | 上游压缩包 | 上游版本 ID | 上游 md SHA-256 | 上游状态 |
 |---|---|---|---|---|
 | `gpt6-astra-v2rc1` | `gpt-6-astra-v2-rc1.zip` | `gpt-6-v2-rc1` | `d6976b90b399b9e11df9430dd3663072288f1d858a4910b1e9d5109b3ae7e660` | active |
 | `gpt61-sol-v1rc2` | `gpt-6.1-sol-v1-rc2.zip` | `gpt-6.1-v1-rc2` | `37382fb7082652e5b18c99fa5086fbc6d414993eaeae2ec7852ba372b031acac` | active |

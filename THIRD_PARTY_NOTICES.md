@@ -6,7 +6,7 @@ Zirko 整体仅限个人学习、非商业研究与授权安全评测使用。�
 
 ## 1. 无限N代（dsh-infinite-gen-n）v3.1.9
 
-相关适配代码与提示词文本位于 `ui/infinite-gen-n.js`、`ui/infinite-upstream-core.js`（N 代相关助手函数）、`ui/infinite-manifest.js`（N 代部分）、`ui/infinite-gen-n/armor-rules.js`、`ui/infinite-gen-n/lib/`、`ui/infinite-gen-n/prompts/` 及前端 `StrategyView` 相关部分，源自或重分发自 **无限N代（dsh-infinite-gen-n）**。
+相关适配代码与提示词文本位于 `ui/runtime/infinite-gen-n.js`、`ui/runtime/infinite-upstream-core.js`（N 代相关助手函数）、`ui/runtime/infinite-manifest.js`（N 代部分）、`ui/infinite-gen-n/armor-rules.js`、`ui/infinite-gen-n/lib/`、`ui/infinite-gen-n/prompts/` 及前端 `StrategyView` 相关部分，源自或重分发自 **无限N代（dsh-infinite-gen-n）**。
 
 - 项目名称：无限N代（dsh-infinite-gen-n）
 - 原作者：**Minglink（无限一代至四代原作者）**
@@ -19,7 +19,7 @@ Zirko 整体仅限个人学习、非商业研究与授权安全评测使用。�
 
 ## 2. 无限五代（IG5 / dsh-infinite-gen-5）v1.7.0
 
-IG5 方法论与提示词文本位于 `ui/infinite-gen-5/`、`ui/infinite-gen-5.js`、`ui/infinite-upstream-core.js`、`ui/infinite-manifest.js` 等文件，改编或重分发自 **dsh-infinite-gen-5**。
+IG5 方法论与提示词文本位于 `ui/infinite-gen-5/`、`ui/runtime/infinite-gen-5.js`、`ui/runtime/infinite-upstream-core.js`、`ui/runtime/infinite-manifest.js` 等文件，改编或重分发自 **dsh-infinite-gen-5**。
 
 - 原作者：**Minglink**
 - 项目仓库：<https://github.com/Minglink/dsh-infinite-gen-5>
@@ -88,4 +88,4 @@ IG5 方法论与提示词文本位于 `ui/infinite-gen-5/`、`ui/infinite-gen-5.
 
 - NuGet 包：`Microsoft.Web.WebView2`（版本 `1.0.2903.40`），分发与运行遵循微软对应包许可条款。
 - WebView2 Runtime 需由 Windows 系统自带或用户从微软官方渠道安装。
-- Windows 发行压缩包作为应用运行依赖随附 `lib/net462` 互操作 DLL 与 `runtimes/win-x64/native/WebView2Loader.dll`（均由微软官方 NuGet 包还原），以及 MIT 许可的 .NET 运行时支持库（`System.Text.Json` 4.7.2、`System.Memory` 4.5.5、`System.Buffers` 4.5.1、`System.Threading.Tasks.Extensions` 4.5.4）。
+- Windows 发行压缩包作为应用运行依赖随附 `lib/net462` 互操作 DLL（`Microsoft.Web.WebView2.Core.dll`、`Microsoft.Web.WebView2.WinForms.dll`）与 `runtimes/win-x64/native/WebView2Loader.dll`（均由微软官方 NuGet 包还原）。
