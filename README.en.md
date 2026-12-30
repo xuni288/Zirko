@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.3"><img src="https://img.shields.io/badge/Release-v2.0.3-1C7C6E?style=flat-square" alt="Release v2.0.3"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.4"><img src="https://img.shields.io/badge/Release-v2.0.4-1C7C6E?style=flat-square" alt="Release v2.0.4"></a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64">
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--commercial-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -25,8 +25,8 @@
 
 | Asset | Description | Link |
 |---|---|---|
-| `Zirko-2.0.3-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.1 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.3/Zirko-2.0.3-win-x64.zip)** |
-| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.3/Zirko-2.0.3-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.3/Zirko-2.0.3-win-x64-files.sha256) |
+| `Zirko-2.0.4-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.1 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.4/Zirko-2.0.4-win-x64.zip)** |
+| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.4/Zirko-2.0.4-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.4/Zirko-2.0.4-win-x64-files.sha256) |
 | All releases | Version history and release notes | [Releases page](https://github.com/xuni288/Zirko/releases) |
 
 **Quick start:**
@@ -132,6 +132,14 @@ Zirko ships a complete [`DESIGN.md`](./DESIGN.md) following the Stitch 9-section
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko light and dark design system preview">
 </div>
 
+## v2.0.4 Highlights
+
+- **Attachment & manual-compaction fixes verified on real local LLMs**: attachment context now rides inside the `user` message and persists across follow-up turns (fixing Qwen-style templates dropping a trailing `system` attachment block and losing attachment text on follow-ups). Manual compaction gains a re-entry lock, disabled button state and progress banner, and snapshots the cutoff count before awaiting so messages sent mid-compaction are never swallowed.
+- **Coding agent context & tool loops**: intermediate narration and reasoning no longer accumulate into the final bubble across tool rounds; Chinese token estimation is calibrated and self-tuned from real usage, with progressive tool-output micro-compaction even inside a single user turn. On real context-overflow HTTP 400 responses, oversized historical tool outputs are folded and the turn is retried once. After a non-vision model rejects an image with 500, follow-up plain-text turns stop resending historical images and show a clear Chinese hint.
+- **Refusal guard & prompt-assembly upgrades**: default refusal patterns now cover non-apology Chinese refusals (legacy default pattern lists migrate automatically); retries retain the refused assistant draft with clean role alternation and merge fallback breakers into the leading `system` message instead of mid-conversation; retries that still refuse are labeled honestly instead of "passed". Adds a lightweight Zirko-authored Chinese fiction breaker for non-GPT `auto` selection and the novel-writing preset; prompt assembly preview now runs the real prepare/compact pipeline including composer draft and N-generation blocks; lorebook scan depth counts user turns.
+- **Proxy fallback & state UX**: safe GET/HEAD requests through system proxy automatically retry direct when the proxy returns 403/429 rate limits (POST never retried); streaming reasoning shows "思考中…" progress; stale "生成中…" meta resets to stopped on startup; background-running badge logic fixed; error messages deduplicated and localized with real inner connection-failure causes; rewind approvals are labeled "回滚恢复"; infinite N / IG5 cards separately show active local version and upstream latest version.
+- **Verification**: adds a local isolated real-host regression script for these fixes while preserving all existing suites. Release ships compiled binaries only — repository and tag trees contain no source code.
+
 ## v2.0.3 Highlights
 
 - **24 fixes from simulated real-user testing**: informed by six live WebView2 user-persona test swarms (attachments & chat, coding agent, multi-task concurrency & schedules, skills/plugins/MCP, settings/protocols/backup, browser & prompt engineering). P1 fixes include new-file snapshot rollback on Chinese Windows, local custom URL being hijacked by default-port Ollama, "allow for this session" whitelist leaking across chats, and attachment loss on rewind. Also fixes 0-byte attachments, apostrophe/emoji filenames, persistent >50 MiB error chips, per-chat staged chips, and context meter attachment accounting, plus MCP/plugin/schedule improvements.
@@ -187,5 +195,5 @@ Additional third-party components:
 ---
 
 <div align="center">
-  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.3 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
+  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.4 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
 </div>
