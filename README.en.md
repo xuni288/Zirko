@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.4"><img src="https://img.shields.io/badge/Release-v2.0.4-1C7C6E?style=flat-square" alt="Release v2.0.4"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.5"><img src="https://img.shields.io/badge/Release-v2.0.5-1C7C6E?style=flat-square" alt="Release v2.0.5"></a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64">
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--commercial-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -25,8 +25,8 @@
 
 | Asset | Description | Link |
 |---|---|---|
-| `Zirko-2.0.4-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.1 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.4/Zirko-2.0.4-win-x64.zip)** |
-| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.4/Zirko-2.0.4-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.4/Zirko-2.0.4-win-x64-files.sha256) |
+| `Zirko-2.0.5-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.1 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.5/Zirko-2.0.5-win-x64.zip)** |
+| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.5/Zirko-2.0.5-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.5/Zirko-2.0.5-win-x64-files.sha256) |
 | All releases | Version history and release notes | [Releases page](https://github.com/xuni288/Zirko/releases) |
 
 **Quick start:**
@@ -132,6 +132,13 @@ Zirko ships a complete [`DESIGN.md`](./DESIGN.md) following the Stitch 9-section
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko light and dark design system preview">
 </div>
 
+## v2.0.5 Highlights
+
+- **Sidebar collapse & window controls fixed**: fixes an issue where collapsing the left sidebar made the entire chat area, top bar, and minimize/maximize/close buttons disappear (the hidden column was removed from CSS Grid placement, dropping the main panel into a 0px track). Also fixes the close button being clipped or intercepted by the resize handle at the minimum window width (980px) or around 1241–1303px widths, and eliminates a minor icon-rail width jump on narrow windows.
+- **File preview & artifact safety (no data loss)**: prevents files larger than 128 KiB from being silently truncated on disk when previewed and saved (partial previews now show a warning and disable in-place text editing); prevents binary files such as PNGs from being overwritten by placeholder text (binary editing disabled, common images render a real image preview); preserves GBK encoding on save; adds "show more" pagination and directory sync in the artifact center.
+- **Inspector, terminal & Hook polish**: terminal output auto-scrolls to the latest line, closing a terminal focuses its neighbor, and new terminals never get duplicate names; declining a Hook in the native confirmation dialog now cleanly rolls back without contradictory toasts or repeated confirmation popups, with a configurable timeout field; snapshot rollback approvals clearly state their rollback purpose.
+- **Side chat, conversations & daily UX**: fixes side-chat replies landing in the wrong conversation when switching chats mid-generation; side-chat errors are highlighted and never inserted into the main composer as conclusions; per-chat Author's Note overrides enable inner toggles by default and keep drafts across off/on; non-final regenerate/rewind actions require a quick confirmation to protect later turns; the "Pure chat" preset also disables the agent loop; IME composition Esc no longer closes modals; manual titles are preserved and autofocused; trash search works; wide tables scroll horizontally; attachment chips render cleanly; and left/right sidebar narrow-window behavior is smoother.
+
 ## v2.0.4 Highlights
 
 - **Attachment & manual-compaction fixes verified on real local LLMs**: attachment context now rides inside the `user` message and persists across follow-up turns (fixing Qwen-style templates dropping a trailing `system` attachment block and losing attachment text on follow-ups). Manual compaction gains a re-entry lock, disabled button state and progress banner, and snapshots the cutoff count before awaiting so messages sent mid-compaction are never swallowed.
@@ -195,5 +202,5 @@ Additional third-party components:
 ---
 
 <div align="center">
-  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.4 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
+  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.5 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
 </div>

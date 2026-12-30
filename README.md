@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.4"><img src="https://img.shields.io/badge/Release-v2.0.4-1C7C6E?style=flat-square" alt="Release v2.0.4"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.5"><img src="https://img.shields.io/badge/Release-v2.0.5-1C7C6E?style=flat-square" alt="Release v2.0.5"></a>
     <a href="https://github.com/xuni288/Zirko/releases"><img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64"></a>
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-非商业使用-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -26,8 +26,8 @@
 
 | 文件 | 说明 | 下载 |
 |---|---|---|
-| `Zirko-2.0.4-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.1 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.4/Zirko-2.0.4-win-x64.zip)** |
-| SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.4/Zirko-2.0.4-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.4/Zirko-2.0.4-win-x64-files.sha256) |
+| `Zirko-2.0.5-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.1 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.5/Zirko-2.0.5-win-x64.zip)** |
+| SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.5/Zirko-2.0.5-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.5/Zirko-2.0.5-win-x64-files.sha256) |
 | 全部版本 | 历史版本与 Release 说明 | [Releases 页面](https://github.com/xuni288/Zirko/releases) |
 
 **三步运行：**
@@ -195,6 +195,13 @@ Zirko 的根目录包含一份符合 Stitch 规范（与 [`VoltAgent/awesome-des
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko 钛银瓷白与钛黑曜石双主题设计样张对比">
 </div>
 
+## v2.0.5 更新摘要
+
+- **侧栏折叠与窗口按钮显示根治**：修复点击左上角收起左侧栏后整个主聊天区、顶部栏与最小化/最大化/关闭按钮一起消失的问题（根因是隐藏栏不再参与 Grid 占位导致主区域落入 0px 列）；同时修复窗口在系统最小宽度（980px）或特定窗口宽度下右上角关闭按钮被裁切、被右侧缩放手柄遮挡点不动的情况，以及窄窗口下图标栏宽度轻微跳动。
+- **文件与产物安全保护（防数据丢失）**：修复大于 128 KiB 的文本文件静默截断预览后「编辑→保存」把磁盘文件截成前 128 KiB 的严重隐患（现在明确提示部分预览并禁用直接编辑覆盖）；修复 PNG 等二进制文件预览占位文字可被编辑保存覆盖原文件的隐患（二进制禁止文本编辑，常见图片直接显示图片预览）；GBK 等非 UTF-8 文本保存时保留原编码；产物列表支持「显示更多」且预览时自动同步所在目录列表与路径。
+- **右侧工作台与 Hooks 体验修复**：终端长输出自动滚动到最新底部、关闭终端后焦点落到相邻终端且新建不再出现同名标签；Hook 在系统确认框点「否」后立即回滚取消、不再出现矛盾成功提示或后续反复弹确认框，新增超时秒数设置；新建文件快照回滚时审批文案明确标注回滚用途；审批「永久加入白名单」操作指引在系统窗口弹出前提示。
+- **旁聊、会话与聊天日常体验**：修复旁聊生成中切换会话导致回复串入新会话的问题（提问与回复按会话隔离保留，新会话不误显示回复中状态）；旁聊报错明确标红且不会作为结论塞进主输入框；会话作者注释总开关开启后默认启用且临时关闭再打开保留草稿；非最后一轮「重新生成 / 回退到此」增加二次确认防误删后续对话轮次；「纯净对话」预设同步关闭工具循环；中文输入法组合态下按 Esc 不再误关弹窗；手动重命名不被首条消息自动覆盖且输入框自动聚焦；回收站支持关键词搜索且恢复后保持当前筛选；宽表格支持横向滚动、附件标签样式与间距修复、窄屏开关右栏后左栏自动恢复。
+
 ## v2.0.4 更新摘要
 
 - **真实本地大模型蜂群实测修复（附件与压缩）**：基于真实本地模型推理（非模拟返回）完成多场景实测并集中修复：附件正文改为并入当前 user 消息并随多轮留存（修复此前以尾部 `system` 追加被部分模型模板忽略、追问轮丢失附件正文的问题）；手动上下文压缩增加防并发锁、按钮置灰与进度提示，并在开始前锁定截止消息数，压缩途中发送的新消息不会被摘要误吞。
@@ -258,5 +265,5 @@ Zirko 整体采用**非商业使用许可**（见 [`LICENSE`](./LICENSE)），�
 ---
 
 <div align="center">
-  <sub><b>Zirko · 锆刃</b> — Porcelain over Titanium · v2.0.4 ｜ <a href="#readme-top">回到顶部</a> ｜ <a href="./README.en.md">English README</a></sub>
+  <sub><b>Zirko · 锆刃</b> — Porcelain over Titanium · v2.0.5 ｜ <a href="#readme-top">回到顶部</a> ｜ <a href="./README.en.md">English README</a></sub>
 </div>
