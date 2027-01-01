@@ -89,3 +89,10 @@ IG5 方法论与提示词文本位于 `ui/infinite-gen-5/`、`ui/runtime/infinit
 - NuGet 包：`Microsoft.Web.WebView2`（版本 `1.0.2903.40`），分发与运行遵循微软对应包许可条款。
 - WebView2 Runtime 需由 Windows 系统自带或用户从微软官方渠道安装。
 - Windows 发行压缩包作为应用运行依赖随附 `lib/net462` 互操作 DLL（`Microsoft.Web.WebView2.Core.dll`、`Microsoft.Web.WebView2.WinForms.dll`）与 `runtimes/win-x64/native/WebView2Loader.dll`（均由微软官方 NuGet 包还原）。
+## 7. Rust 原生加速与代码解析组件（`zirko_native.dll`）
+
+自 v2.0.6 起，Windows 发行压缩包内包含原生加速动态库 `zirko_native.dll`（检索、MCP 多路并发、终端缓冲解码与代码结构解析），由 Rust 编写并静态链接以下开源 crate（完整 133 个传递依赖的名称、版本、SPDX 许可证及 **全部上游许可证原文** 已去重汇总并随压缩包内 `RUST_THIRD_PARTY_LICENSES.txt` 一并分发）。
+
+- **双许可组件（选用 MIT）**：包括 `oxc_parser` / `oxc_ast` / 其余 `oxc_*`（MIT，版权归属 Boshen、VoidZero Inc. & Contributors）、`ruff_python_parser` / `ruff_python_ast` / 其余 `ruff_*`（MIT，版权归属 Charles Marsh、Astral Software Inc.）、`syn` / `quote` / `proc-macro2`（MIT OR Apache-2.0）、`regex` / `regex-automata` / `regex-syntax`（MIT OR Apache-2.0）、`ignore` / `globset` / `memchr` / `aho-corasick`（Unlicense OR MIT）、`serde` / `serde_json`（MIT OR Apache-2.0）、`encoding_rs`（Apache-2.0 OR MIT，另含 BSD-3-Clause 部分）等。本发行在可选 `MIT` 的双许可组件中统一选择 MIT 许可。
+- **其他随附许可证组件**：部分 ICU4X / Unicode 数据处理 crate 采用 `Unicode-3.0` 或 `Unicode-DFS-2016`；`is-macro` 采用 `Apache-2.0`（本发行按其条款保留版权与许可声明，完整文本见 `RUST_THIRD_PARTY_LICENSES.txt`）；`ryu` 采用 `Apache-2.0 OR BSL-1.0`（本发行选择 Apache-2.0）；`tinyvec` 采用 `Zlib OR Apache-2.0 OR MIT`（本发行选择 Zlib/MIT）。
+- 本文件不替代各组件上游许可证；各许可证完整原文与版权声明以发行压缩包内 `RUST_THIRD_PARTY_LICENSES.txt` 为准。

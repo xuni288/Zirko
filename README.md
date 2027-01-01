@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.6"><img src="https://img.shields.io/badge/Release-v2.0.6-1C7C6E?style=flat-square" alt="Release v2.0.6"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.7"><img src="https://img.shields.io/badge/Release-v2.0.7-1C7C6E?style=flat-square" alt="Release v2.0.7"></a>
     <a href="https://github.com/xuni288/Zirko/releases"><img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64"></a>
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-非商业使用-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -26,8 +26,8 @@
 
 | 文件 | 说明 | 下载 |
 |---|---|---|
-| `Zirko-2.0.6-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.7 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.6/Zirko-2.0.6-win-x64.zip)** |
-| SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.6/Zirko-2.0.6-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.6/Zirko-2.0.6-win-x64-files.sha256) |
+| `Zirko-2.0.7-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 5.5 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.7/Zirko-2.0.7-win-x64.zip)** |
+| SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.7/Zirko-2.0.7-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.7/Zirko-2.0.7-win-x64-files.sha256) |
 | 全部版本 | 历史版本与 Release 说明 | [Releases 页面](https://github.com/xuni288/Zirko/releases) |
 
 **三步运行：**
@@ -195,6 +195,15 @@ Zirko 的根目录包含一份符合 Stitch 规范（与 [`VoltAgent/awesome-des
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko 钛银瓷白与钛黑曜石双主题设计样张对比">
 </div>
 
+## v2.0.7 更新摘要
+
+- **代码结构智能工具（Rust 原生解析）**：新增只读免审批工具 `code_outline`（文件/目录符号大纲与声明签名）、`find_symbol`（按名精确定位符号定义）、`read_symbol`（按符号名精确截取完整函数/类源码，支持行号消歧）与 `find_references`（跨文件查找真实标识符引用，自动排除注释与字符串并标注定义处）。支持 Python（Ruff AST）、JS/TS/JSX/TSX 与 Vue script 块（OXC AST）、Rust（syn AST）以及 Go / Java / C# / C / C++ / PHP 结构解析。`grep_search` / `glob_files` 新增可选 `respect_gitignore`（默认关闭保持原有行为兼容）。
+- **按符号安全改代码**：新增 `replace_symbol`（按符号名替换整个定义或仅替换函数体，自动保留装饰器、按类缩进对齐）与 `rename_symbol`（标识符级重命名，不改注释和字符串、不误伤 `foobar` 类子串，支持 `file` 单文件与 `workspace` 跨文件同步 import/调用点，支持 `dry_run` 预览）。两者在底层只做计算，实际写入仍走原有 Diff 审批、快照备份回滚、Plan 只读拦截与 GBK/UTF-16 原编码写回链路。
+- **MCP 多路并发引擎**：持久 MCP 会话底层传输升级为 Rust 按 JSON-RPC `id` 路由的多路并发复用——同一服务多个工具调用不再被全局串行锁卡住（实测 2 个 1.2s 并发调用总耗时由 2440ms 降至 1227ms），进程断开立即唤醒全部挂起请求（实测唤醒延迟由 6005ms 降至 317ms），并附带 stderr 摘要便于排查启动失败。审批、白名单、Plan 拦截与 Job Object 进程回收原样保留；可用 `ZIRKO_NATIVE_MCP_DISABLE=1` 回退原 C# 实现。
+- **原生无边框窗口缩放**：移除网页端 8 个模拟缩放手柄悬浮层，改由主窗口四边四角的 Win32 原生边缘窗口返回系统命中码并触发 Windows 原生缩放循环，不再遮挡右上角最小化/最大化/关闭键；保留系统原生拖窗与双击最大化/还原。可用 `ZIRKO_NATIVE_CHROME_DISABLE=1` 回退旧手柄模式。
+- **交互终端管道合并**：终端输出改由 Rust 按系统代码页解码并跨块拼接半截多字节字符，40ms 合并成批次推送界面（实测 400 行快速输出合并为 1 条消息、单条消息洪泛降为 0），减少高频输出卡顿并防内存膨胀，退出前完整冲刷残余缓冲。可用 `ZIRKO_NATIVE_TERM_DISABLE=1` 回退原管道实现。
+- **许可合规与分发说明**：新增 `RUST_THIRD_PARTY_LICENSES.txt` 随包分发，完整列出 `zirko_native.dll` 静态链接的 133 个 Rust crate 的许可证原文与版权归属；`THIRD_PARTY_NOTICES.md` 同步增加说明。包内共 **73 个文件**，`Zirko.exe` 版本 `2.0.7.0`，ZIP 体积约 5.5 MB，包内原生库只依赖 Windows 系统库（用户无需安装 Rust）。
+
 ## v2.0.6 更新摘要
 
 - **Rust 原生检索加速（可选 DLL 随包分发，开箱即用）**：包内新增 Rust 编译的原生加速库 `zirko_native.dll`（仅依赖 Windows 系统自带组件，无需安装 Rust 或额外运行库），为全文/正则搜索、文件通配匹配与输入框 `@` 引用文件搜索提供多核并行加速。20,000 文件工作区实测端到端耗时缩短约 60%–85%（稀疏关键词搜索提速约 6.8 倍），输入框 `@` 搜索移至后台线程执行不再卡顿界面。
@@ -271,5 +280,5 @@ Zirko 整体采用**非商业使用许可**（见 [`LICENSE`](./LICENSE)），�
 ---
 
 <div align="center">
-  <sub><b>Zirko · 锆刃</b> — Porcelain over Titanium · v2.0.6 ｜ <a href="#readme-top">回到顶部</a> ｜ <a href="./README.en.md">English README</a></sub>
+  <sub><b>Zirko · 锆刃</b> — Porcelain over Titanium · v2.0.7 ｜ <a href="#readme-top">回到顶部</a> ｜ <a href="./README.en.md">English README</a></sub>
 </div>

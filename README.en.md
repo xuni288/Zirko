@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.6"><img src="https://img.shields.io/badge/Release-v2.0.6-1C7C6E?style=flat-square" alt="Release v2.0.6"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.7"><img src="https://img.shields.io/badge/Release-v2.0.7-1C7C6E?style=flat-square" alt="Release v2.0.7"></a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64">
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--commercial-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -25,8 +25,8 @@
 
 | Asset | Description | Link |
 |---|---|---|
-| `Zirko-2.0.6-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.7 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.6/Zirko-2.0.6-win-x64.zip)** |
-| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.6/Zirko-2.0.6-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.6/Zirko-2.0.6-win-x64-files.sha256) |
+| `Zirko-2.0.7-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~5.5 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.7/Zirko-2.0.7-win-x64.zip)** |
+| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.7/Zirko-2.0.7-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.7/Zirko-2.0.7-win-x64-files.sha256) |
 | All releases | Version history and release notes | [Releases page](https://github.com/xuni288/Zirko/releases) |
 
 **Quick start:**
@@ -132,6 +132,15 @@ Zirko ships a complete [`DESIGN.md`](./DESIGN.md) following the Stitch 9-section
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko light and dark design system preview">
 </div>
 
+## v2.0.7 Highlights
+
+- **Code intelligence tools (native Rust parsing)**: four new read-only, approval-free tools — `code_outline` (file/directory symbol outline and signatures), `find_symbol` (exact symbol definition lookup), `read_symbol` (extract exact symbol source ranges with line disambiguation), and `find_references` (cross-file identifier reference lookup that excludes comments and string literals and tags definitions). Backed by Ruff AST (Python), OXC AST (JS/TS/JSX/TSX and Vue `<script>` blocks), syn AST (Rust), and structure-aware parsing for Go / Java / C# / C / C++ / PHP. `grep_search` / `glob_files` gain an optional `respect_gitignore` flag (off by default for backward compatibility).
+- **Safe symbol-level code edits**: `replace_symbol` (replace a whole definition or just its body by name, preserving decorators and indenting bodies automatically) and `rename_symbol` (identifier-only rename that never touches comments or strings and avoids substring collisions such as `foobar`, supporting single-file or workspace scope with `import`/call-site updates and `dry_run` preview). Rust only computes edits; every write still flows through the existing Diff approval, pre-write snapshots/rollback, Plan read-only blocking, and original-encoding (GBK/UTF-16) preservation pipeline.
+- **Multiplexed MCP concurrency engine**: persistent MCP stdio sessions now use a Rust JSON-RPC `id`-routed multiplexer instead of a single session-wide lock. Concurrent tool calls on the same server run in parallel (2 × 1.2s calls: 2440ms -> 1227ms in our benchmark), process disconnects immediately wake all pending requests (6005ms -> 317ms), and initialization failures include stderr excerpts. Approval prompts, whitelists, Plan-mode blocks, and Job Object cleanup are unchanged; set `ZIRKO_NATIVE_MCP_DISABLE=1` to fall back to the C# engine.
+- **Native frameless window resizing**: removed the 8 overlay HTML resize handles and their per-mousemove IPC resize loop. Eight thin in-process Win32 edge windows now answer native `WM_NCHITTEST` codes and trigger Windows' native modal resize loop, eliminating handle overlap with the close button. Native drag, double-click maximize/restore, and system snap continue to work; `ZIRKO_NATIVE_CHROME_DISABLE=1` restores the legacy handles.
+- **Batched terminal pipe**: interactive terminal output is now decoded in Rust using the system OEM code page with proper cross-chunk multi-byte reassembly and flushed to the UI in 40ms batches (400 rapidly emitted lines coalesced into 1 batched WebView2 message and 0 individual `termData` messages in tests), preventing UI message floods while flushing all remaining bytes cleanly on exit. Set `ZIRKO_NATIVE_TERM_DISABLE=1` for the legacy pipe.
+- **License compliance & distribution**: added `RUST_THIRD_PARTY_LICENSES.txt` inside the ZIP listing all 133 Rust crates linked into `zirko_native.dll` with verbatim license texts and copyright notices, plus a new section in `THIRD_PARTY_NOTICES.md`. Archive contains **73 files** (`Zirko.exe` version `2.0.7.0`), is ~5.5 MB, and the native DLL depends only on standard Windows system DLLs (no Rust runtime required on user machines).
+
 ## v2.0.6 Highlights
 
 - **Rust native search acceleration (bundled optional DLL, zero extra setup)**: adds `zirko_native.dll` (built with Rust, depending only on built-in Windows system libraries — no Rust toolchain or extra runtime needed) for multi-core parallel full-text/regex search, file globbing, and `@` file mention lookup. In a 20,000-file test workspace, end-to-end search time dropped by roughly 60%–85% (about 6.8x faster on sparse keyword queries), and `@` file search now runs off the UI thread.
@@ -208,5 +217,5 @@ Additional third-party components:
 ---
 
 <div align="center">
-  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.6 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
+  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.7 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
 </div>
