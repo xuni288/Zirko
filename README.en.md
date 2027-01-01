@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.5"><img src="https://img.shields.io/badge/Release-v2.0.5-1C7C6E?style=flat-square" alt="Release v2.0.5"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.6"><img src="https://img.shields.io/badge/Release-v2.0.6-1C7C6E?style=flat-square" alt="Release v2.0.6"></a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64">
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--commercial-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -25,8 +25,8 @@
 
 | Asset | Description | Link |
 |---|---|---|
-| `Zirko-2.0.5-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.1 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.5/Zirko-2.0.5-win-x64.zip)** |
-| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.5/Zirko-2.0.5-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.5/Zirko-2.0.5-win-x64-files.sha256) |
+| `Zirko-2.0.6-win-x64.zip` | Self-contained Windows x64 portable build (`Zirko.exe`, compiled UI runtime and all license notices, ~3.7 MB) | **[Download ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.6/Zirko-2.0.6-win-x64.zip)** |
+| SHA-256 | Archive digest and per-file manifest | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.6/Zirko-2.0.6-win-x64.zip.sha256) · [file manifest](https://github.com/xuni288/Zirko/releases/download/v2.0.6/Zirko-2.0.6-win-x64-files.sha256) |
 | All releases | Version history and release notes | [Releases page](https://github.com/xuni288/Zirko/releases) |
 
 **Quick start:**
@@ -132,6 +132,12 @@ Zirko ships a complete [`DESIGN.md`](./DESIGN.md) following the Stitch 9-section
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko light and dark design system preview">
 </div>
 
+## v2.0.6 Highlights
+
+- **Rust native search acceleration (bundled optional DLL, zero extra setup)**: adds `zirko_native.dll` (built with Rust, depending only on built-in Windows system libraries — no Rust toolchain or extra runtime needed) for multi-core parallel full-text/regex search, file globbing, and `@` file mention lookup. In a 20,000-file test workspace, end-to-end search time dropped by roughly 60%–85% (about 6.8x faster on sparse keyword queries), and `@` file search now runs off the UI thread.
+- **No regex backtracking timeouts & lossless C# fallback**: Rust regex uses a linear-time automaton so pathological patterns cannot hang search with backtracking timeouts. If the DLL is missing or fails to load, a pattern uses lookaround/backreferences, or any internal error occurs, Zirko transparently falls back to the original C# engine with field-for-field identical results (you can also force pure C# with the `ZIRKO_NATIVE_DISABLE=1` environment variable).
+- **Native bridge & build hardening**: cross-language native results are copied using exact byte lengths to eliminate out-of-bounds page reads; the official build script pins production mode for the frontend build so ambient environment variables cannot pollute release bundles. Archive size is now ~3.7 MB (72 files including `zirko_native.dll`); the Vue UI matches v2.0.6 apart from version metadata.
+
 ## v2.0.5 Highlights
 
 - **Sidebar collapse & window controls fixed**: fixes an issue where collapsing the left sidebar made the entire chat area, top bar, and minimize/maximize/close buttons disappear (the hidden column was removed from CSS Grid placement, dropping the main panel into a 0px track). Also fixes the close button being clipped or intercepted by the resize handle at the minimum window width (980px) or around 1241–1303px widths, and eliminates a minor icon-rail width jump on narrow windows.
@@ -202,5 +208,5 @@ Additional third-party components:
 ---
 
 <div align="center">
-  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.5 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
+  <sub><b>Zirko</b> — Porcelain over Titanium · v2.0.6 ｜ <a href="#readme-top">Back to top</a> ｜ <a href="./README.md">简体中文</a></sub>
 </div>

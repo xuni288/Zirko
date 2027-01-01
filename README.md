@@ -6,7 +6,7 @@
   </picture>
 
   <p>
-    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.5"><img src="https://img.shields.io/badge/Release-v2.0.5-1C7C6E?style=flat-square" alt="Release v2.0.5"></a>
+    <a href="https://github.com/xuni288/Zirko/releases/tag/v2.0.6"><img src="https://img.shields.io/badge/Release-v2.0.6-1C7C6E?style=flat-square" alt="Release v2.0.6"></a>
     <a href="https://github.com/xuni288/Zirko/releases"><img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-232832?style=flat-square" alt="Platform Windows x64"></a>
     <img src="https://img.shields.io/badge/Stack-Vue%203%20%2B%20WebView2-49505E?style=flat-square" alt="Stack Vue 3 + WebView2">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-非商业使用-9A4D08?style=flat-square" alt="License Non-commercial"></a>
@@ -26,8 +26,8 @@
 
 | 文件 | 说明 | 下载 |
 |---|---|---|
-| `Zirko-2.0.5-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.1 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.5/Zirko-2.0.5-win-x64.zip)** |
-| SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.5/Zirko-2.0.5-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.5/Zirko-2.0.5-win-x64-files.sha256) |
+| `Zirko-2.0.6-win-x64.zip` | Windows x64 免安装便携成品（含 `Zirko.exe`、界面运行包与全部许可文件，约 3.7 MB） | **[直接下载 ZIP](https://github.com/xuni288/Zirko/releases/download/v2.0.6/Zirko-2.0.6-win-x64.zip)** |
+| SHA-256 校验 | ZIP 文件哈希与包内逐文件清单 | [.zip.sha256](https://github.com/xuni288/Zirko/releases/download/v2.0.6/Zirko-2.0.6-win-x64.zip.sha256) · [文件清单](https://github.com/xuni288/Zirko/releases/download/v2.0.6/Zirko-2.0.6-win-x64-files.sha256) |
 | 全部版本 | 历史版本与 Release 说明 | [Releases 页面](https://github.com/xuni288/Zirko/releases) |
 
 **三步运行：**
@@ -195,6 +195,12 @@ Zirko 的根目录包含一份符合 Stitch 规范（与 [`VoltAgent/awesome-des
   <img src="./docs/assets/design-system-duo.webp" width="100%" alt="Zirko 钛银瓷白与钛黑曜石双主题设计样张对比">
 </div>
 
+## v2.0.6 更新摘要
+
+- **Rust 原生检索加速（可选 DLL 随包分发，开箱即用）**：包内新增 Rust 编译的原生加速库 `zirko_native.dll`（仅依赖 Windows 系统自带组件，无需安装 Rust 或额外运行库），为全文/正则搜索、文件通配匹配与输入框 `@` 引用文件搜索提供多核并行加速。20,000 文件工作区实测端到端耗时缩短约 60%–85%（稀疏关键词搜索提速约 6.8 倍），输入框 `@` 搜索移至后台线程执行不再卡顿界面。
+- **消除正则回溯超时与无损自动回退**：Rust 正则采用线性时间自动机，复杂或极端表达式不再出现回溯正则超时卡死；当 DLL 缺失/损坏、表达式含环视或反向引用等不兼容语法、或发生内部异常时，自动无缝回退原 C# 搜索实现，结果与原引擎逐字段一致（也支持环境变量 `ZIRKO_NATIVE_DISABLE=1` 强制使用纯 C# 引擎）。
+- **原生桥接与生产构建加固**：原生库返回结果改为按精确字节长度跨语言拷贝，杜绝跨页读取风险；官方构建脚本固定生产模式编译前端，防止外部环境变量污染发行包。包内文件数由 71 个增至 72 个，ZIP 体积约 3.7 MB；前端界面与 v2.0.5 保持一致（仅版本号更新）。
+
 ## v2.0.5 更新摘要
 
 - **侧栏折叠与窗口按钮显示根治**：修复点击左上角收起左侧栏后整个主聊天区、顶部栏与最小化/最大化/关闭按钮一起消失的问题（根因是隐藏栏不再参与 Grid 占位导致主区域落入 0px 列）；同时修复窗口在系统最小宽度（980px）或特定窗口宽度下右上角关闭按钮被裁切、被右侧缩放手柄遮挡点不动的情况，以及窄窗口下图标栏宽度轻微跳动。
@@ -265,5 +271,5 @@ Zirko 整体采用**非商业使用许可**（见 [`LICENSE`](./LICENSE)），�
 ---
 
 <div align="center">
-  <sub><b>Zirko · 锆刃</b> — Porcelain over Titanium · v2.0.5 ｜ <a href="#readme-top">回到顶部</a> ｜ <a href="./README.en.md">English README</a></sub>
+  <sub><b>Zirko · 锆刃</b> — Porcelain over Titanium · v2.0.6 ｜ <a href="#readme-top">回到顶部</a> ｜ <a href="./README.en.md">English README</a></sub>
 </div>
